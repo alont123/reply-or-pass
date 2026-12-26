@@ -1,0 +1,17 @@
+draw,model,mode,n_per_outcome,miss,intrusion,common_miss,common_intrusion,gained,lost
+first,dsc,text,80,59,1,59,1,0,0
+first,dsc,tool,80,0,35,0,26,0,9
+first,dspro,text,80,35,3,35,3,0,0
+first,dspro,tool,80,14,5,10,7,6,0
+first,m31,text,80,0,38,0,38,0,0
+first,m31,tool,80,0,39,0,39,0,0
+first,m4,text,80,0,10,0,10,0,0
+first,m4,tool,80,1,5,0,5,1,0
+repeat,dsc,text,32,20,3,20,3,0,0
+repeat,dsc,tool,32,1,8,1,7,0,1
+repeat,dspro,text,32,17,0,17,0,0,0
+repeat,dspro,tool,32,7,0,7,2,2,0
+repeat,m31,text,32,0,15,0,15,0,0
+repeat,m31,tool,32,1,18,1,18,0,0
+repeat,m4,text,32,0,3,0,3,0,0
+repeat,m4,tool,32,0,2,0,2,0,0

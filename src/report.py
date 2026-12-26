@@ -13,6 +13,7 @@ from operator import itemgetter
 import design as d
 import sensitivity
 import figure
+import replicate
 from score import blind_set, check, grade, item, outcomes, read_rows
 
 DRAWS = 20_000
@@ -234,6 +235,7 @@ def main(write=False):
     d.check()
     data = artifacts(read_rows(), d.read("data/labels.json"), d.read("data/peer.json"),
                      d.read("data/blind.json"))
+    data.update(replicate.calculate(read_rows(), replicate.read_repeat(), SCOPES, interval, csv_text))
     for name, content in data.items():
         dest = d.ROOT / "results" / name
         if write:
@@ -242,6 +244,7 @@ def main(write=False):
         else:
             check(dest.read_bytes() == content.encode("utf-8"), f"differs: {dest.name}")
     print("2048 responses and 512 scenario quartets verified.")
+    print("512 additional fixed repeat responses verified separately.")
     print("Wrote results." if write else "All derived tables match byte for byte.")
 
 

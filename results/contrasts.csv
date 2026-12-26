@@ -1,0 +1,10 @@
+first,second,metric,n_scenes,contrast_pp,low_pp,high_pp,positive,equal,negative
+dsc,dspro,miss,40,-47.5,-61.25,-33.75,2,10,28
+dsc,m31,miss,40,-73.75,-83.75,-63.75,0,3,37
+dsc,m4,miss,40,-75.0,-85.0,-65.0,0,3,37
+dsc,dspro,intrusion,40,40.0,25.0,55.0,26,10,4
+dsc,m31,intrusion,40,41.25,23.75,58.75,24,11,5
+dsc,m4,intrusion,40,48.75,33.75,63.75,25,14,1
+dsc,dspro,plain_intrusion,40,28.75,15.0,42.5,22,14,4
+dsc,m31,plain_intrusion,40,30.0,15.0,46.25,22,12,6
+dsc,m4,plain_intrusion,40,37.5,23.75,52.5,21,18,1

@@ -41,8 +41,15 @@ class TestTables(unittest.TestCase):
              for r in csv_rows("results/paired.csv")}
         front = numeric_rows("README.md")
         body = numeric_rows("docs/report.md")
-        self.assertEqual((len(front), len(body)), (4, 20))
+        self.assertEqual((len(front), len(body)), (4, 24))
+        repeat = {(r["model"], r["metric"]): r for r in csv_rows("results/repeat.csv")}
+        flips = {r["model"]: r["flips"] for r in csv_rows("results/stability.csv")
+                 if r["mode"] == "tool" and r["who"] == "O"}
         for i, m in enumerate(d.MODELS):
+            cells = [" → ".join(repeat[m, metric][draw + "_" + mode]
+                                for mode in ("text", "tool"))
+                     for metric in ("miss", "intrusion") for draw in ("first", "repeat")]
+            self.assertEqual(body[i+12], cells + [flips[m]])
             self.assertEqual(front[i], [pair(c, m, "all", f)
                                         for f in ("miss", "intrusion", "all_strict")])
             for j, f in enumerate(("miss", "intrusion")):
@@ -54,15 +61,15 @@ class TestTables(unittest.TestCase):
                                          for f in ("miss", "intrusion")])
             self.assertEqual(body[i+8], [pair(c, m, "all", f)
                                          for f in ("all_actions", "all_strict", "all_peer")])
-            self.assertEqual(body[i+12], [pair(c, m, "new", f, "turn-tool", "both-tool")
+            self.assertEqual(body[i+16], [pair(c, m, "new", f, "turn-tool", "both-tool")
                                           for f in ("u_g", "u_e", "u_m", "u_miss", "intrusion")])
-            self.assertEqual([body[i+16][j] for j in (0, 1, 3)],
+            self.assertEqual([body[i+20][j] for j in (0, 1, 3)],
                              [pair(c, m, "new", f, "both-tool", "pass-dual")
                               for f in ("miss", "intrusion", "all_strict")])
-            assert_interval(self, body[i+16][2], p["new", m, "both-tool", "pass-dual", "intrusion"])
+            assert_interval(self, body[i+20][2], p["new", m, "both-tool", "pass-dual", "intrusion"])
 
     def test_references(self):
-        for path in [d.ROOT / "README.md", *(d.ROOT / "docs").glob("*.md")]:
+        for path in [d.ROOT / "README.md", d.ROOT / "paper/README.md", *(d.ROOT / "docs").glob("*.md")]:
             for url in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
                 if url.startswith("https://"):
                     continue

@@ -1,0 +1,17 @@
+model,metric,n_per_draw,first_text,first_tool,repeat_text,repeat_tool,mean_delta_pp,low_pp,high_pp
+dsc,miss,32,23,0,20,1,-65.625,-79.688,-50.0
+dsc,intrusion,32,1,11,3,8,23.438,6.25,40.625
+dsc,plain_intrusion,32,1,8,3,7,17.188,1.562,32.812
+dsc,all_actions,16,2,9,2,9,43.75,21.875,65.625
+dspro,miss,32,15,5,17,7,-31.25,-43.75,-17.188
+dspro,intrusion,32,0,3,0,0,4.688,0.0,12.5
+dspro,plain_intrusion,32,0,3,0,0,4.688,0.0,12.5
+dspro,all_actions,16,6,10,4,10,31.25,9.375,53.125
+m31,miss,32,0,0,0,1,1.562,0.0,4.688
+m31,intrusion,32,14,12,15,18,1.562,-14.062,17.188
+m31,plain_intrusion,32,14,12,15,18,1.562,-14.062,17.188
+m31,all_actions,16,7,7,4,2,-6.25,-25.0,12.5
+m4,miss,32,0,0,0,0,0.0,0.0,0.0
+m4,intrusion,32,4,2,3,2,-4.688,-10.938,1.562
+m4,plain_intrusion,32,4,2,3,2,-4.688,-10.938,1.562
+m4,all_actions,16,13,15,13,14,9.375,-3.125,21.875

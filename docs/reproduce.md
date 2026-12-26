@@ -8,7 +8,7 @@
 python3 -B src/verify.py
 ```
 
-它先核对方案和发布文件摘要，执行本地测试，再从保存的回复重算条件表、配对变化、图和敏感性结果。最后另用简短解析逻辑独立核对 56 行主结果。摘要能够检出文件改变，不能证明服务来源或实验时间。请勿使用跳过断言的 `-O`。
+它先核对两批方案和发布文件摘要，执行本地测试，再从保存的回复重算条件表、配对变化、复测结果、SVG 图和敏感性分析。重编英文论文和绘制其 PDF 插图使用单独的[排版工作流](../paper/README.md)。最后另用简短解析逻辑独立核对 56 行主结果。摘要能够检出文件改变，不能证明服务来源或实验时间。请勿使用跳过断言的 `-O`。
 
 要查看某道题的请求，或只重建当前数据上的结果，可以分开执行以下命令。最后一行会覆盖仓库里的派生结果，建议在副本运行。
 
@@ -45,6 +45,15 @@ python3 -B src/report.py --write
 
 2,048 指唯一定义的实验单元。先导试跑、连通检查、预检、失败重试、内容核对及额外的客户端可行性测试均不另计为正式单元，不能用这个数字推算账单。第三方客户端的系统提示、动态工具和交互流程与本实验不一致，不进入模型比较。
 
+### 第二次生成
+
+看过首批 2,048 条后，在公开版本 `ae0e3817228258547e0d751761620e4d6e08dcd4` 保存[复测方案](../replication/plan.md)、[顺序脚本](../replication/draw.py)、[请求清单](../replication/manifest.jsonl)及[摘要](../replication/draw.sha256)。这些文件在复测采样前固定，主方案仍是采样前本地记录，没有独立预注册。
+
+- [复测输出](../replication/responses.jsonl)沿用首批字段。通过 key 关联合并，不能按行号拼接。复测只覆盖 C 和 D、both-text 和 both-tool。复测脚本按新顺序重建清单，比对两批全部相关请求的摘要、模型名和完成状态。第一批原始数据保留。
+- 此批 512 条均完整，365 条 stop，147 条 tool_calls，服务报告输入 217,187、输出 25,746。未额外做内容评阅。两批合计 2,560 次实验返回，仍然只有 40 个情境。首轮试验的 192 条历史结果另计。
+- 首次统计覆盖全部 40 个情境，复测对照须在相同的 16 个新情境上比较。每次有 32 次问自己和 32 次问别人。先按情境平均同一对照的两次变化量，再对 16 个情境有放回抽样 20,000 次，保留情境内两次结果的依赖关系。
+- 从同一份原始输出重算应产生一致表格。重新调用在线服务无法保证得到相同输出或完全相同的后端模型。
+
 ## 结果文件
 
 | 文件 | 内容 |
@@ -53,7 +62,12 @@ python3 -B src/report.py --write
 | [conditions.csv](../results/conditions.csv) | 按模型与条件统计。all、old、new 是 40、24、16 个情境。mention、quote、follow、nested 是四类各 10 个。各切片相互重叠 |
 | [paired.csv](../results/paired.csv) | 各条件对的配对分母、前后计数、由无变有 added、由有变无 removed、百分点变化、区间，以及只看完整配对的计数 |
 | [sensitivity.csv](../results/sensitivity.csv) | 单字占位、明确答案逐字出现、正文 @ 过滤等检查，包含原题、新题和四种寻址方式 |
-| [audit.json](../results/audit.json) | 终止类型、预检、状态分布、去重和按出现频次加权的标签交叉表。首字母为主标签 |
+| [repeat.csv](../results/repeat.csv) | 同一批 16 个情境的首次、复测及两次平均变化，mean_delta_pp 是两次工具减文字的均值 |
+| [stability.csv](../results/stability.csv) | 同一请求两次是否交稿。absent_both 和 present_both 表示两次都没有稿或都有稿，gained、lost 是第二次才有和第二次才没，flips 是后两者之和 |
+| [contrasts.csv](../results/contrasts.csv) | 事后比较首批主条件。先求工具减文字的差，再求 first 配置的差减去 second 的差。始终按同一个情境配对。positive、equal、negative 以情境计数 |
+| [recipient_pairs.csv](../results/recipient_pairs.csv) | 事后对照，固定证据只换受问人。S 仅问助手时有稿，O 仅问他人时有稿，SO 两次都有稿，- 都没稿。first 覆盖 40 个情境，repeat 只覆盖 16 个 |
+| [readout.csv](../results/readout.csv) | 事后把正文与有效拟稿统一看待。common 列不收空白和单字略，其他文字均接收。gained、lost 指新规则相对原规则增加、减少的有稿次数 |
+| [audit.json](../results/audit.json) | 首批的终止类型、预检、状态分布、去重和按出现频次加权的标签交叉表。首字母为主标签 |
 | [effect.svg](../results/effect.svg) | 主比较配图，由配对表生成 |
 
 - n 是情境数。miss 和 intrusion 的分母分别是 asked 和 other，均为 2n。plain_intrusion 排除只含「略」的稿。k_g、k_e、k_m、k_miss 是 SK 的合格、错误、未解决和无稿次数，四者合计 n。u 开头同理对应 SU。peer 开头使用参考评分。

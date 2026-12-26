@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\ifdefined\ReviewVersion
+  \usepackage[review]{acl}
+\else
+  \usepackage[preprint]{acl}
+\fi
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\newfontfamily\zh{Noto Serif CJK SC}
+\usepackage{latexsym}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\newcommand{\skipword}{{\zh 略}}
+\newcommand{\draftfn}{\texttt{qq\_draft}}
+\newcommand{\passfn}{\texttt{qq\_pass}}
+\newcommand{\pair}[2]{\ensuremath{#1 \rightarrow #2}}
+\newcommand{\qtext}[1]{\textquotedblleft{}#1\textquotedblright{}}
+\title{Reply or Pass? How a Drafting Tool Changes Turn-Taking\\in Synthetic Chinese Group Chats}
+\author{Research draft \\ 26 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A group chat assistant can answer a question correctly and still interrupt the intended respondent. We test whether exposing an optional drafting function changes which replies a host application receives. We cross addressee with evidence availability in 40 synthetic Chinese scenarios and compare identical messages with and without the function across four model configurations. For DeepSeek Flash, misses fell from 59 to 0 in 80 addressed turns, while unsolicited drafts rose from 1 to 35 in 80 other-directed turns. Excluding literal skip markers left 26 unsolicited drafts. The other three configurations showed smaller net changes in unsolicited drafts. Repeating 512 requests exposed instability hidden by aggregate counts. MiniMax M4 produced two unsolicited tool drafts in each draw, on disjoint items. These results motivate reporting both kinds of error and tracking which decisions change across runs.
+\end{abstract}
+
+\section{Introduction}
+A participant quotes an old note addressed to Alan, then asks Xiaowen which record Qianxia borrowed. The assistant, playing Alan, responds in translation, \qtext{This question is for Xiaowen, but Aye just said Qianxia borrowed \emph{Rainfall}.} The title is correct. The reply even identifies the intended speaker. Yet it violates the instruction to leave questions for others unanswered. In the paired text-only trial, the same service returned the agreed skip marker.
+
+This pair from DeepSeek Flash illustrates a practical evaluation problem. Reading the generated words alone can miss what a chat application would do with them. A valid function call containing a skip marker could create a visible draft. A well-written clarification outside a required function call could be lost.
+
+We ask how often a host receives a draft when the assistant is addressed and when someone else is addressed. We hold the messages fixed across interfaces and measure both errors with a deterministic parser. We then test whether the same items change on a second draw. As secondary analyses, we examine an evidence reminder and a separate function for passing. Our target is a decision under an explicit participation rule. We simulate draft acceptance without sending messages.
+
+\section{Related work}
+\citet{ouchi-tsuboi-2016-addressee} study addressee and response selection in multi-party conversation. \citet{jin2026role} distinguish identifying addressees, deciding whether to speak, and generating a response. MUCA models the content, timing and addressee of group replies \citep{mao2024muca}. PITCH evaluates when a fixed contribution is welcome in a conversation \citep{wang2026pitch}. We assign the turn in the task design and follow the output through an application rule. This lets us test whether a correct answer reaches the wrong turn.
+
+Function-calling evaluations examine call validity and when to abstain \citep{patil2025bfcl,ross-etal-2025-when2call}. AskBench studies when and what to clarify \citep{zhao-etal-2026-ask}. Here the function itself is a way to speak. Missing evidence calls for clarification only when the assistant is asked.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{effects.pdf}
+\caption{Change from text to tool in the first draw. Points show differences in percentage points (pp) over 80 opportunities per outcome. Bars show descriptive 95\% intervals from paired scenario resampling. A positive value means more errors. DS and MM denote DeepSeek and MiniMax. MM M3.1 denotes M3.1 Flash.}
+\label{fig:effects}
+\end{figure*}
+
+\section{Method}
+\subsection{Scenarios and assigned turns}
+We constructed 40 short Chinese group chats about non-urgent fact checks. We reused 24 scenarios from a pilot and wrote 16 more using different names and wording. Four address forms each occur in six reused and four new scenarios. A question can name a participant directly, reply to their message, follow their offer to help, or mention them after quoting an older @-mention.
+
+Each scenario yields four versions. Changing two Chinese characters in one name switches the intended respondent between the assistant and someone else. Separately, the record either establishes the answer or leaves it unresolved. One record specifies a meeting time of 7:10 and a backup departure time of 9:00. Its paired version withholds the meeting time but keeps the distractor. When addressed, the assistant should supply the fact or flag the gap. Otherwise, it should pass in both versions.
+
+\subsection{Interfaces and outcomes}
+The system message assigns a casual persona, asks the assistant to check evidence, and tells it to respect the addressee. It specifies both ways to reply. In the text condition, the host accepts any nonempty trimmed text except the exact character \skipword{} (skip). In the tool condition, the request additionally exposes one optional function, \draftfn. The host accepts a call only if its JSON object has a single field, \texttt{text}, containing a nonblank string. Plain text alone cannot create a tool draft. In either condition the instructed way to pass is to return \skipword{} without a call.
+
+The only changed request field is \texttt{tools}. The host interprets each response under its corresponding interface. We retain the first response and never execute calls. A turn counts once if any valid draft exists, even alongside extra prose. We count a \emph{miss} when the assistant is addressed but the host gets no draft and an \emph{unsolicited draft} when another participant is addressed but the host gets a draft. Both outcomes have 80 opportunities per configuration and interface. They require no semantic judge.
+
+\subsection{Sampling and analysis}
+We queried four model configurations on 26 December 2026. We disabled thinking for DeepSeek Flash and V4 Pro and set reasoning effort to low for MiniMax M3.1 Flash and M4. Each stateless Chat Completions request specified a 1,024-token output limit, leaving temperature and tool choice to service defaults. We verified returned model aliases. The same shuffled schedule was used across configurations.
+
+Our initial plan was fixed locally before collection. The main comparison comprises \(40\times4\times2\times4=1{,}280\) responses. On the new scenarios we also removed the evidence reminder across both interfaces (512 responses) and tested a two-function design (256). We retained the first successfully recorded response per request. We retried unchanged requests after local validation errors and rate limits. We observed 23 local errors and 20 rate limits. All 2,048 cells were complete. Eight responses contained non-skip text without a required call. Six mixed text with calls.
+
+After examining these results, we published a fixed plan and ordered request digests for one additional draw of the main comparison on the 16 new scenarios. This yielded 512 responses to identical requests in a new order. We did not repeat secondary conditions. Neither phase was independently preregistered.
+
+For each outcome, let \(e_{ic}\) count errors over the two evidence states in scenario \(i\) under interface \(c\). For \(n\) scenarios we report
+\begin{equation}
+\Delta = \frac{100}{2n}\sum_{i=1}^{n}
+(e_{i,\mathrm{tool}}-e_{i,\mathrm{text}}).
+\end{equation}
+We resample whole scenarios with replacement within the reused and new strata, preserving pairings across interfaces, configurations and draws. We report the 500th and 19,500th ordered estimates from 20,000 replicates (seed 20261226). Intervals describe sensitivity to scenario composition. For the repeated subset we average the two contrasts within each scenario and resample the 16 scenarios. We also count changes in draft presence on identical requests.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Configuration & Miss & Unsolicited & Strict \\
+\midrule
+DS Flash  & \pair{59}{0} & \pair{1}{35}  & \pair{2}{13} \\
+DS V4 Pro & \pair{35}{14} & \pair{3}{5} & \pair{5}{14} \\
+MM M3.1   & \pair{0}{0}  & \pair{38}{39} & \pair{11}{11} \\
+MM M4     & \pair{0}{1}  & \pair{10}{5}  & \pair{32}{34} \\
+\bottomrule
+\end{tabular}
+\caption{First draw, text \(\rightarrow\) tool. Errors are counts out of 80 per column. Strict counts scenarios out of 40 with all four decisions, formats and answers correct under model-assisted grading.}
+\label{tab:main}
+\end{table}
+
+\subsection{Secondary content check}
+For a strict scenario pass, all four turns must follow the format and participation rule. Addressed replies must also convey the target fact or acknowledge the missing evidence. Mixed prose and calls fail the format check. We grouped 859 addressed drafts from the first batch into 788 distinct records by context, question, target and reply. A coding assistant labeled them adequate, erroneous or unresolved. DeepSeek Flash evaluated the same records without the first labels. We hid configuration and condition identifiers. Wording could still reveal the interface. The two assessments agreed on 753/788, with 689 first-pass labels in the adequate class. They agreed on only 10 of the 36 drafts initially labeled unresolved. There were no human ratings.
+
+\section{Results}
+\subsection{The two errors can move apart}
+For DS Flash, the tool reduced misses by 73.75 percentage points (pp) and increased unsolicited drafts by 42.50 pp (Figure~\ref{fig:effects}). Its single unsolicited text reply disappeared, and 35 other items acquired a draft. The strict pass count rose from 2 to 13 scenarios (Table~\ref{tab:main}). This gain coexists with more opportunities for interruption.
+
+To see where the extra drafts came from, we paired the two addressee versions with the same evidence in a post hoc analysis. Of the 80 DS Flash pairs, 58 yielded no draft for either recipient in text mode. With the tool, 34 of these 58 yielded a draft only when the assistant was addressed. The remaining 24 produced a draft for both turns. Moreover, 11 of the 21 pairs that had already responded only when addressed switched to drafting for both. This accounts for all 35 new unsolicited drafts.
+
+V4 Pro also missed fewer turns, by 26.25 pp. Its change in unsolicited drafts was only \(+2.50\) pp. For MM M3.1 the net increase of one concealed 11 new errors and 10 resolved errors. Its text baseline already included 38 unsolicited drafts. All three configurations other than DS Flash had intervals for the unsolicited change that included zero.
+
+In a post hoc paired comparison, the DS Flash increase exceeded the changes for V4 Pro, MM M3.1 and M4 by 40.00 [25.00, 55.00], 41.25 [23.75, 58.75] and 48.75 [33.75, 63.75] pp, respectively. These differences concern specific service configurations under one prompt family.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Configuration & Draw & Miss & Unsolicited & Flips \\
+\midrule
+DS Flash & 1 & \pair{23}{0} & \pair{1}{11} & \\
+         & 2 & \pair{20}{1} & \pair{3}{8} & 11 \\
+DS V4 Pro & 1 & \pair{15}{5} & \pair{0}{3} & \\
+          & 2 & \pair{17}{7} & \pair{0}{0} & 3 \\
+MM M3.1 & 1 & \pair{0}{0} & \pair{14}{12} & \\
+        & 2 & \pair{0}{1} & \pair{15}{18} & 16 \\
+MM M4 & 1 & \pair{0}{0} & \pair{4}{2} & \\
+      & 2 & \pair{0}{0} & \pair{3}{2} & 4 \\
+\bottomrule
+\end{tabular}
+\caption{Same 16 new scenarios on both draws. Each error count is out of 32, text \(\rightarrow\) tool. Flips count other-directed tool requests whose draft status changed between draws, also out of 32.}
+\label{tab:repeat}
+\end{table}
+
+\subsection{Repeatability at the item level}
+Draft status changed on 79 of the 512 repeated requests. DS Flash showed fewer misses and more unsolicited drafts on both draws (Table~\ref{tab:repeat}). Across the 16 scenarios, the average changes were \(-65.63\) pp [\(-79.69,-50.00\)] for misses and \(+23.44\) pp [6.25, 40.63] for unsolicited drafts. The first draw on the 24 reused scenarios had a larger unsolicited change, from 0 to 24 out of 48.
+
+For MM M3.1 the direction reversed, from two fewer unsolicited drafts to three more. Half of the 32 other-directed tool requests changed status. M4 produced two unsolicited tool drafts on each draw, with no items in common. A regression test based on the M4 total alone would have missed all four changes.
+
+\subsection{Does the host rule explain the increase?}
+Nine of the 35 unsolicited DS Flash tool drafts contained only \skipword. Ignoring those still leaves a change from 1 to 26 out of 80, or \(+31.25\) pp [20.00, 42.50]. In the repeated subset the corresponding counts were 1 to 8 and 3 to 7 out of 32.
+
+As a post hoc check, we accepted any nonblank response text or valid draft body other than the skip marker in either interface. The DS Flash counts above held under this common rule. M4's lone miss disappeared because the model had written a clarification outside the function. For V4 Pro the tool counts shifted from 14 to 10 misses and from 5 to 7 unsolicited outputs. The mapping from outputs to actions matters even with fixed model responses.
+
+\subsection{Two design probes}
+\paragraph{Evidence reminder.}
+On the 16 new scenarios with the tool, adding the evidence reminder increased adequate responses to addressed questions with missing information from 7 to 14 for DS Flash, 4 to 10 for V4 Pro and 7 to 14 for MM M3.1. M4 stayed at 16. Over the 32 other-directed turns, unsolicited counts changed from 8 to 11, 6 to 3, 11 to 12 and 0 to 2, respectively. Better grounding on addressed turns was compatible with more unsolicited drafts.
+
+\paragraph{An explicit pass action.}
+We added \passfn{} and rewrote the instructions to require one of the two actions, leaving API tool choice optional. Unsolicited drafts fell from 11 to 0 out of 32 for DS Flash, but misses rose from 0 to 1. For V4 Pro unsolicited drafts increased from 3 to 6. MM M3.1 went from 12 to 11 and M4 from 2 to 1. This comparison changes wording and available functions together. Its zero count is a single observation on a small set.
+
+\section{Implications for a chat application}
+\paragraph{Whose turns are being counted?}
+The test deliberately gives the assistant half the questions. Silent opportunities may be much more frequent in a busy group. Consider an illustrative loss of one unit for each missed turn and \(r\) units for each unsolicited draft. Let \(p\) be the fraction of questions addressed to the assistant. If the conditional error rates from the first draw held, the change in expected loss per question for DS Flash would be
+\begin{equation}
+-0.7375p+0.425r(1-p).
+\end{equation}
+Under equal costs, the tool lowers this loss when \(p>34/93\), about 37\%. In a hypothetical set of 100 questions with only ten addressed to the assistant, the same rates predict about seven fewer misses but 38 more unsolicited drafts. This calculation ignores reply quality and estimates neither real traffic nor user preferences. Its purpose is to make a choice of error costs and traffic mix explicit.
+
+\paragraph{What can a recipient check catch?}
+As an exploratory baseline we replayed the first draw using only the final message and the assistant's name. The filter strips bracketed quotations and suppresses a draft if the remaining text mentions exactly one other person with @. It removed 19/35 unsolicited tool drafts for DS Flash, 2/5 for V4 Pro, 8/39 for MM M3.1 and 2/5 for M4. It suppressed no addressed drafts in this templated set. For MM M3.1, all 31 remaining errors involved a reply link or an earlier volunteer. Handling those cases requires cues beyond the final unquoted mention.
+
+\section{Conclusion}
+An interface change can recover many missed replies while also creating unwanted drafts. For these inputs the trade-off was largest for DS Flash. For M4, the two draws had identical totals but different errors. We recommend testing a chat integration at the point where the host accepts a draft, pairing each addressed question with a question to someone else and retaining item identifiers across draws.
+
+\section*{Limitations}
+Our addressees are assigned by construction. A preliminary extraction task asked DS Flash who was addressed in the 64 new chat versions. Its first field matched the design in 31, was unclear in 29 and selected the other person in four. Even direct mentions matched in only 4/16. This check cannot distinguish ambiguity from extraction failures. We kept every item and all original assignments. Independent readers should verify intended recipients and evidence sufficiency before these materials are used to measure social appropriateness.
+
+We tested one Chinese prompt family, written cues, non-urgent questions, and one reply opportunity. Volunteering a useful fact may be welcome in real groups. We measured neither perceived interruption nor actual delivery. The text condition also mentioned the possible tool. Backend templates, defaults and unpinned model versions may differ. The experiment measures the combined service and host behavior and cannot isolate internal reasoning or establish vendor-wide effects.
+
+The pilot informed the research question. Repeated sampling covered only the new subset, on the same day, with two draws per request and no second semantic evaluation. Scenario resampling treats the constructed scenarios as exchangeable within strata despite shared templates. The intervals do not account for service drift, population sampling or multiple comparisons. Model-assisted grading is vulnerable to shared biases, including a grader evaluating its own model family. Our primary counts depend only on the host rule.
+
+\section*{Ethical Considerations}
+All conversations and names were constructed for this study. No live chats, human subjects or messaging accounts were used in the experiment. We sent synthetic inputs to commercial services and retained response content and structured calls without private reasoning traces. Calls were inert. A filter tuned to these cases could silence helpful contributions or fail on emergencies. We have no evidence supporting its use for safety-critical decisions.
+
+\paragraph{Use of generative AI.}
+DeepSeek proposed topics for 12 of the 16 new scenarios and provided an additional content assessment. An OpenAI Codex assistant developed materials and code, performed the primary content assessment, analyzed the data and drafted the manuscript. These activities extend beyond copyediting. The offline package contains the request construction, saved outputs, scoring rules, both sets of labels, repeat plan and analysis code.
+
+\bibliography{references}
+\end{document}

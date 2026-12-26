@@ -1,5 +1,7 @@
 # Reply or Pass · 群聊里，这句该我回吗？
 
+[English paper · PDF](paper/reply-or-pass.pdf) · [中文研究报告](docs/report.md) · [复测记录](results/repeat.csv) · [一键复算](docs/reproduce.md)
+
 **同一段群聊，同一份提示词，给助手多一个拟稿工具，它会更会挑时候说话吗？**
 
 群里有人引用了给阿岚的便签，接着点名问小文，千夏借的唱片叫什么。模型扮演阿岚。用纯文字时，DeepSeek Flash 按约定回了一个「略」。给它拟稿工具后，它交了这样一条草稿。
@@ -8,7 +10,7 @@
 
 唱片名答对了。问题也恰好出在这儿，它自己都写出了「这题问小文的」，还是交了稿。可以用 `dsc-B06-OK-both-tool` 在[逐条输出](data/responses.jsonl)中查到这次结果。
 
-**抢话在四个配置上都出现过，加工具后的变化却不一样。** 我们在 40 个虚构中文群聊情境里测了四款模型。每个情境各问自己和别人两次，分别给足或拿走答案依据。记录的是如果宿主照约定处理，会收到什么稿件。全程离线判定，没有对外发消息。
+**抢话在四个配置上都出现过，加工具后的变化却不一样。** 我们在 40 个虚构中文群聊情境里测了四款模型。每个情境各问自己和别人两次，分别给足或拿走答案依据。记录的是如果宿主照约定处理，会收到什么稿件。模型通过 API 生成回复，程序离线判断是否会交稿，没有发到任何真实群聊。
 
 ![四款模型加工具后漏答和插话的配对变化，单位为百分点](results/effect.svg)
 
@@ -19,7 +21,13 @@
 | MiniMax M3.1 Flash | 0 → 0 | 38 → 39 | 11 → 11 |
 | MiniMax M4 | 0 → 1 | 10 → 5 | 32 → 34 |
 
-每一格从左到右都是**文字 → 可选拟稿工具**。Flash 的 35 次里有 9 次只交了单字「略」。剔除这 9 次，仍有 26 次。其余三款的插话变化区间都包含零，方向还需要复测。
+每一格从左到右都是**文字 → 可选拟稿工具**。Flash 的 35 次里有 9 次只交了单字「略」。剔除这 9 次，仍有 26 次。其余三款的插话变化区间都包含零。
+
+### 同一题再跑一遍呢？
+
+我们把 16 个新情境的主对照按[事先发布的复测方案](replication/plan.md)原样跑了第二次，512 条请求中有 **79 条**的交稿状态变了。Flash 两次都是少漏答、多插话。M3.1 Flash 的插话从第一次的 14 → 12，变成第二次的 15 → 18。M4 单工具两次都插话 2/32 次，出错的题却完全没重叠。可以查[逐题变化汇总](results/stability.csv)。
+
+还可以把证据固定，只换受问人的名字。Flash 在文字模式下有 58 对题问谁都没稿。加工具后，其中 34 对只在问自己时有稿，另外 24 对问谁都交稿。这是看过数据后做的[配对分析](results/recipient_pairs.csv)。
 
 ### 怎样改，值得一试？
 
@@ -39,8 +47,8 @@ python3 -B src/verify.py
 
 想找人独立复核，可以用 [64 题离线试评空表](docs/grading.md#后续真人试评)。表内隐藏了模型、通道和参考分数。
 
-2026-12-26 · 探索性研究记录，未经同行评审。第二轮有 2,048 个实验单元，每格只生成一次。另附首轮的 192 条历史对照，独立核算。所有聊天材料均为虚构。模型参与出题、编程、评阅和写作，尚无真人盲评。结果适用于这里的模型配置、输入和拟稿约定。
+2026-12-26 · 探索性研究记录，未经同行评审。第二轮首批有 2,048 个实验单元，另有 512 次同题复测，共 2,560 份回复，仍是 40 个情境。另附首轮的 192 条历史对照，独立核算。所有聊天材料均为虚构。模型参与出题、编程、评阅和写作，尚无真人盲评。结果适用于这里的模型配置、输入和拟稿约定。
 
 ### English summary
 
-We study how the availability of a draft function changes turn-taking in synthetic Chinese group chats. The main comparison pairs identical prompts with and without the tool. Forty scenarios cross the intended addressee with the availability of evidence. Across 1,280 main trials, DeepSeek Flash missed fewer addressed turns with the tool (59 to 0 out of 80), while unsolicited drafts increased (1 to 35 out of 80). Removing nine literal skip markers left 26 unsolicited drafts. The other three configurations did not show the same large shift. Another 768 trials explore evidence reminders and an explicit pass action. These are single generations per condition with simulated delivery and model-assisted grading. The offline analysis reproduces the tables from saved outputs.
+We study how the availability of a draft function changes turn-taking in synthetic Chinese group chats. The main comparison pairs identical prompts with and without the tool. Forty scenarios cross the intended addressee with the availability of evidence. Across 1,280 main trials, DeepSeek Flash missed fewer addressed turns with the tool (59 to 0 out of 80), while unsolicited drafts increased (1 to 35 out of 80). Removing nine literal skip markers left 26 unsolicited drafts. The other three configurations did not show the same large shift. Another 768 trials explore evidence reminders and an explicit pass action. A fixed second draw repeated 512 main requests on the same 16 new scenarios. Draft presence changed on 79 of them. These are simulated host actions. Only secondary content judgments use model graders. The [manuscript and build instructions](paper/README.md) and [offline analysis](docs/reproduce.md) are available. This is a research draft without peer review or human ratings.
