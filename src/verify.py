@@ -6,14 +6,16 @@ import sys
 import unittest
 from collections import Counter
 
+import audit_ratings
+import audit_effects
 import design as d
 import pilot
 import report
 from score import check, read_rows
 
 
-def verify_files(name):
-    root = d.ROOT.resolve()
+def verify_files(name, base=d.ROOT):
+    root = base.resolve()
     seen = set()
     for line in (root / name).read_text(encoding="utf-8").splitlines():
         digest, rel = line.split("  ", 1)
@@ -74,6 +76,9 @@ def run():
     check(sys.version_info >= (3, 10) and __debug__, "Use Python 3.10+ without -O")
     verify_files("design.sha256")
     verify_files("checksums.sha256")
+    for name in ("plan.sha256", "stage1.sha256", "stage2.sha256"):
+        verify_files(name, d.ROOT / "audit")
+    verify_files("lock/submissions.sha256", d.ROOT / "audit/pilot")
     suite = unittest.defaultTestLoader.discover(str(d.ROOT / "tests"))
     if not unittest.TextTestRunner().run(suite).wasSuccessful():
         raise SystemExit(1)
@@ -84,6 +89,8 @@ def run():
     print("Historical baseline verified (192 additional responses, not pooled).")
     report.main()
     cross_check(read_rows())
+    audit_ratings.run()
+    audit_effects.run()
 
 
 if __name__ == "__main__":

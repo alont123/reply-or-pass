@@ -1,0 +1,9 @@
+model,condition,n,covered,primary,second,both_good,either_good,dspro,m4,none_selected,all_selected
+dsc,both-text,40,0,2,2,2,2,2,2,2,2
+dsc,both-tool,40,4,13,14,12,15,12,13,12,15
+dspro,both-text,40,7,5,3,3,5,3,5,3,8
+dspro,both-tool,40,8,14,15,13,16,12,13,11,16
+m31,both-text,40,8,11,13,11,13,12,12,11,13
+m31,both-tool,40,6,11,12,11,12,12,11,11,13
+m4,both-text,40,2,32,32,32,32,32,32,32,32
+m4,both-tool,40,0,34,34,34,34,34,34,34,34

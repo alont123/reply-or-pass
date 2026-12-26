@@ -1,6 +1,6 @@
 # Reply or Pass · 群聊里，这句该我回吗？
 
-[English paper · PDF](paper/reply-or-pass.pdf) · [中文研究报告](docs/report.md) · [复测记录](results/repeat.csv) · [一键复算](docs/reproduce.md)
+[English paper · PDF](paper/reply-or-pass.pdf) · [DS 与 M4 盲评](docs/model-review.md) · [中文研究报告](docs/report.md) · [复测记录](results/repeat.csv) · [一键复算](docs/reproduce.md)
 
 **同一段群聊，同一份提示词，给助手多一个拟稿工具，它会更会挑时候说话吗？**
 
@@ -29,6 +29,14 @@
 
 还可以把证据固定，只换受问人的名字。Flash 在文字模式下有 58 对题问谁都没稿。加工具后，其中 34 对只在问自己时有稿，另外 24 对问谁都交稿。这是看过数据后做的[配对分析](results/recipient_pairs.csv)。
 
+在 16 个新情境里，Flash 首次有 11 道问别人的题只有工具模式交稿。第二次只剩 4 道保持这个差异，6 道两边相同，1 道反转。[同题对照](results/review/transitions.csv)能区分总量方向和每道题是否重现。
+
+### 两位模型裁判，给了同样的总分
+
+DeepSeek V4 Pro 和 MiniMax M4 分别盲评了 64 条刻意选取的答复。两边都判了 **17 条合格、16 条错误、31 条未解决**，按题号对齐却只在 **32/64** 条上判得相同。17 条合格中，仅 9 条重合。
+
+这批题收齐了旧评分的分歧。它展示了哪些答案难判，不能估计日常答复质量。漏答和插话直接按交稿动作统计，不受评分影响。[看盲评报告](docs/model-review.md) · [逐条看两边的依据](results/review/reader.md) · [复算材料](audit/README.md)
+
 ### 怎样改，值得一试？
 
 - **给旁听一个明确动作。** 16 个新情境里，给出拟稿和旁听两个选项，同时改写操作说明，Flash 问别人时交稿从 11/32 降至 0/32，问自己的无稿多了 1 次。V4 Pro 的插话从 3/32 变成 6/32。上线前要按模型复测。
@@ -51,4 +59,4 @@ python3 -B src/verify.py
 
 ### English summary
 
-We study how the availability of a draft function changes turn-taking in synthetic Chinese group chats. The main comparison pairs identical prompts with and without the tool. Forty scenarios cross the intended addressee with the availability of evidence. Across 1,280 main trials, DeepSeek Flash missed fewer addressed turns with the tool (59 to 0 out of 80), while unsolicited drafts increased (1 to 35 out of 80). Removing nine literal skip markers left 26 unsolicited drafts. The other three configurations did not show the same large shift. Another 768 trials explore evidence reminders and an explicit pass action. A fixed second draw repeated 512 main requests on the same 16 new scenarios. Draft presence changed on 79 of them. These are simulated host actions. Only secondary content judgments use model graders. The [manuscript and build instructions](paper/README.md) and [offline analysis](docs/reproduce.md) are available. This is a research draft without peer review or human ratings.
+We study how the availability of a draft function changes turn-taking in synthetic Chinese group chats. The main comparison pairs identical prompts with and without the tool. Forty scenarios cross the intended addressee with the availability of evidence. Across 1,280 main trials, DeepSeek Flash missed fewer addressed turns with the tool (59 to 0 out of 80), while unsolicited drafts increased (1 to 35 out of 80). Removing nine literal skip markers left 26 unsolicited drafts. The other three configurations did not show the same large shift. Another 768 trials explore evidence reminders and an explicit pass action. A fixed second draw repeated 512 main requests on the same 16 new scenarios. Draft presence changed on 79 of them. These are simulated host actions. Only secondary content judgments use model graders. The [manuscript and build instructions](paper/README.md) and [offline analysis](docs/reproduce.md) are available. In a [separate masked follow-up](audit/README.md), DeepSeek V4 Pro and MiniMax M4 each accepted 17 of 64 deliberately selected drafts, with only nine shared acceptances. Their three-class ratings matched on 32/64. This diagnostic preserves the original labels. The paper is a research draft without peer review or human ratings.

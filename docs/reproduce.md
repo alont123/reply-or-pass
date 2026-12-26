@@ -21,6 +21,10 @@ python3 -B src/report.py --write
 
 导出的 JSONL 每行包含 key、request、sha。模拟工具没有投递实现，程序不读取 API Key，也不会执行模型输出。调用外部模型重新生成回答需另备服务，可能产生费用和不同的输出。所有回应仅作研究数据。
 
+## 两轮模型复核
+
+主入口也会复算[两轮补充评阅](../audit/README.md)及其交叉表、判分敏感性和修订稿数据。单独再生成这部分时，在副本内依次运行 `python3 -B src/audit_ratings.py --write` 与 `python3 -B src/audit_effects.py --write`。它们不改两列原始判分。新一轮只向两款模型各发了 40 次证据判断和 64 次答复评阅请求，属于方法复核，不计作新的群聊实验单元。
+
 ## 请求和输出
 
 | 代号 | API 返回模型名 | 协议设置 |

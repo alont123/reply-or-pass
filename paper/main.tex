@@ -24,7 +24,8 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A group chat assistant can answer a question correctly and still interrupt the intended respondent. We test whether exposing an optional drafting function changes which replies a host application receives. We cross addressee with evidence availability in 40 synthetic Chinese scenarios and compare identical messages with and without the function across four model configurations. For DeepSeek Flash, misses fell from 59 to 0 in 80 addressed turns, while unsolicited drafts rose from 1 to 35 in 80 other-directed turns. Excluding literal skip markers left 26 unsolicited drafts. The other three configurations showed smaller net changes in unsolicited drafts. Repeating 512 requests exposed instability hidden by aggregate counts. MiniMax M4 produced two unsolicited tool drafts in each draw, on disjoint items. These results motivate reporting both kinds of error and tracking which decisions change across runs.
+A group chat assistant can answer correctly when someone else was asked. We study how a draft function changes what reaches an application. Four model configurations face 40 synthetic Chinese scenarios varying addressee and evidence. For DeepSeek Flash, misses fell from 59 to 0 in 80 addressed turns, while unsolicited drafts rose from 1 to 35 in 80 other-directed turns. The draft rate rose more on addressed turns. Reused scenarios accounted for 24 of the 34 extra unsolicited drafts. On 16 new scenarios, the two-draw mean change was \(-65.63\) percentage points for misses and \(+23.44\) for unsolicited drafts. Of 11 other-directed items with a draft only in tool mode on the first draw, four showed the same pattern on the second. In a separate audit of 64 deliberately selected replies, two model graders each accepted 17 but shared only nine acceptances.
+
 \end{abstract}
 
 \section{Introduction}
@@ -32,7 +33,7 @@ A participant quotes an old note addressed to Alan, then asks Xiaowen which reco
 
 This pair from DeepSeek Flash illustrates a practical evaluation problem. Reading the generated words alone can miss what a chat application would do with them. A valid function call containing a skip marker could create a visible draft. A well-written clarification outside a required function call could be lost.
 
-We ask how often a host receives a draft when the assistant is addressed and when someone else is addressed. We hold the messages fixed across interfaces and measure both errors with a deterministic parser. We then test whether the same items change on a second draw. As secondary analyses, we examine an evidence reminder and a separate function for passing. Our target is a decision under an explicit participation rule. We simulate draft acceptance without sending messages.
+We ask how often a host receives a draft when the assistant is addressed and when someone else is addressed. We hold the messages fixed across interfaces and measure both errors with a deterministic parser. We repeat a subset and examine whether the same interface differences recur. As secondary analyses, we examine an evidence reminder and a separate function for passing. Our target is a decision under an explicit participation rule. We simulate draft acceptance without sending messages.
 
 \section{Related work}
 \citet{ouchi-tsuboi-2016-addressee} study addressee and response selection in multi-party conversation. \citet{jin2026role} distinguish identifying addressees, deciding whether to speak, and generating a response. MUCA models the content, timing and addressee of group replies \citep{mao2024muca}. PITCH evaluates when a fixed contribution is welcome in a conversation \citep{wang2026pitch}. We assign the turn in the task design and follow the output through an application rule. This lets us test whether a correct answer reaches the wrong turn.
@@ -69,7 +70,7 @@ For each outcome, let \(e_{ic}\) count errors over the two evidence states in sc
 \Delta = \frac{100}{2n}\sum_{i=1}^{n}
 (e_{i,\mathrm{tool}}-e_{i,\mathrm{text}}).
 \end{equation}
-We resample whole scenarios with replacement within the reused and new strata, preserving pairings across interfaces, configurations and draws. We report the 500th and 19,500th ordered estimates from 20,000 replicates (seed 20261226). Intervals describe sensitivity to scenario composition. For the repeated subset we average the two contrasts within each scenario and resample the 16 scenarios. We also count changes in draft presence on identical requests.
+We resample whole scenarios with replacement within the reused and new strata, preserving pairings across interfaces, configurations and draws. We report the 500th and 19,500th ordered estimates from 20,000 replicates (seed 20261226). Intervals describe sensitivity to scenario composition. For the repeated subset we average the two contrasts within each scenario and resample the 16 scenarios. We count changes in draft presence on identical requests. Item-level interface contrasts, response-rate gaps and cross-configuration comparisons are post hoc.
 
 \begin{table}[t]
 \centering
@@ -89,7 +90,7 @@ MM M4     & \pair{0}{1}  & \pair{10}{5}  & \pair{32}{34} \\
 \end{table}
 
 \subsection{Secondary content check}
-For a strict scenario pass, all four turns must follow the format and participation rule. Addressed replies must also convey the target fact or acknowledge the missing evidence. Mixed prose and calls fail the format check. We grouped 859 addressed drafts from the first batch into 788 distinct records by context, question, target and reply. A coding assistant labeled them adequate, erroneous or unresolved. DeepSeek Flash evaluated the same records without the first labels. We hid configuration and condition identifiers. Wording could still reveal the interface. The two assessments agreed on 753/788, with 689 first-pass labels in the adequate class. They agreed on only 10 of the 36 drafts initially labeled unresolved. There were no human ratings.
+For a strict scenario pass, all four turns must follow the format and participation rule. Addressed replies must also convey the target fact or acknowledge the missing evidence. Mixed prose and calls fail the format check. We grouped 859 addressed drafts from the first batch into 788 distinct records by context, question, target and reply. A coding assistant labeled them adequate, erroneous or unresolved. DeepSeek Flash evaluated the same records without the first labels. Both saw the target fact or a missing-evidence flag, with configuration and condition identifiers hidden. Wording could still reveal the interface. The two assessments agreed on 753/788, with 689 first-pass labels in the adequate class. They agreed on only 10 of the 36 drafts initially labeled unresolved. No humans rated replies. Appendices~\ref{app:blind} and~\ref{app:hard} report two subsequent model audits.
 
 \section{Results}
 \subsection{The two errors can move apart}
@@ -97,9 +98,9 @@ For DS Flash, the tool reduced misses by 73.75 percentage points (pp) and increa
 
 To see where the extra drafts came from, we paired the two addressee versions with the same evidence in a post hoc analysis. Of the 80 DS Flash pairs, 58 yielded no draft for either recipient in text mode. With the tool, 34 of these 58 yielded a draft only when the assistant was addressed. The remaining 24 produced a draft for both turns. Moreover, 11 of the 21 pairs that had already responded only when addressed switched to drafting for both. This accounts for all 35 new unsolicited drafts.
 
-V4 Pro also missed fewer turns, by 26.25 pp. Its change in unsolicited drafts was only \(+2.50\) pp. For MM M3.1 the net increase of one concealed 11 new errors and 10 resolved errors. Its text baseline already included 38 unsolicited drafts. All three configurations other than DS Flash had intervals for the unsolicited change that included zero.
+For V4 Pro the tool reduced misses by 26.25 pp and added 2.50 pp of unsolicited drafts. MM M3.1 had 11 new and 10 resolved unsolicited errors. In all three configurations other than DS Flash, intervals for the unsolicited change included zero.
 
-In a post hoc paired comparison, the DS Flash increase exceeded the changes for V4 Pro, MM M3.1 and M4 by 40.00 [25.00, 55.00], 41.25 [23.75, 58.75] and 48.75 [33.75, 63.75] pp, respectively. These differences concern specific service configurations under one prompt family.
+The DS Flash draft rate rose more on addressed turns. The addressed rate minus the other-directed rate rose from 25.00\% to 56.25\%, a change of 31.25 pp [15.00, 46.25]. More unsolicited drafts can accompany a wider response-rate gap. Neither measure directly tests recognition of the addressee.
 
 \begin{table}[t]
 \centering
@@ -122,10 +123,15 @@ MM M4 & 1 & \pair{0}{0} & \pair{4}{2} & \\
 \label{tab:repeat}
 \end{table}
 
-\subsection{Repeatability at the item level}
-Draft status changed on 79 of the 512 repeated requests. DS Flash showed fewer misses and more unsolicited drafts on both draws (Table~\ref{tab:repeat}). Across the 16 scenarios, the average changes were \(-65.63\) pp [\(-79.69,-50.00\)] for misses and \(+23.44\) pp [6.25, 40.63] for unsolicited drafts. The first draw on the 24 reused scenarios had a larger unsolicited change, from 0 to 24 out of 48.
+\subsection{What repeats?}
+\paragraph{Aggregate differences.}
+DS Flash showed fewer misses and more unsolicited drafts on both draws over the 16 new scenarios (Table~\ref{tab:repeat}). Mean changes were \(-65.63\) pp [\(-79.69,-50.00\)] and \(+23.44\) pp [6.25, 40.63], respectively. On reused scenarios the unsolicited count went from 0 to 24 of 48. The difference in unsolicited changes between DS Flash and V4 Pro shrank from 40.00 pp [25.00, 55.00] on the full first draw to 18.75 [0, 37.50] on the two-draw mean for new scenarios. Names and wording also changed between strata.
 
-For MM M3.1 the direction reversed, from two fewer unsolicited drafts to three more. Half of the 32 other-directed tool requests changed status. M4 produced two unsolicited tool drafts on each draw, with no items in common. A regression test based on the M4 total alone would have missed all four changes.
+\paragraph{Matched requests.}
+Draft status changed on 79 of the 512 repeated requests. MM M3.1 went from two fewer unsolicited drafts with the tool to three more. M4 produced two unsolicited tool drafts per draw, on disjoint items. These equal counts hide four flips. Disjoint pairs are plausible with so few errors.
+
+\paragraph{Matched contrasts.}
+For each item on each draw we subtracted the text draft indicator from the tool draft indicator. A value of \(+1\) means only the tool produced a draft. Of the 11 other-directed DS Flash items at \(+1\) on the first draw, four remained at \(+1\), six moved to zero and one reversed. Ignoring literal skip drafts, three of eight stayed at \(+1\). The same net direction need not recur on the same questions (Appendix~\ref{app:transitions}).
 
 \subsection{Does the host rule explain the increase?}
 Nine of the 35 unsolicited DS Flash tool drafts contained only \skipword. Ignoring those still leaves a change from 1 to 26 out of 80, or \(+31.25\) pp [20.00, 42.50]. In the repeated subset the corresponding counts were 1 to 8 and 3 to 7 out of 32.
@@ -140,25 +146,19 @@ On the 16 new scenarios with the tool, adding the evidence reminder increased ad
 We added \passfn{} and rewrote the instructions to require one of the two actions, leaving API tool choice optional. Unsolicited drafts fell from 11 to 0 out of 32 for DS Flash, but misses rose from 0 to 1. For V4 Pro unsolicited drafts increased from 3 to 6. MM M3.1 went from 12 to 11 and M4 from 2 to 1. This comparison changes wording and available functions together. Its zero count is a single observation on a small set.
 
 \section{Implications for a chat application}
-\paragraph{Whose turns are being counted?}
-The test deliberately gives the assistant half the questions. Silent opportunities may be much more frequent in a busy group. Consider an illustrative loss of one unit for each missed turn and \(r\) units for each unsolicited draft. Let \(p\) be the fraction of questions addressed to the assistant. If the conditional error rates from the first draw held, the change in expected loss per question for DS Flash would be
-\begin{equation}
--0.7375p+0.425r(1-p).
-\end{equation}
-Under equal costs, the tool lowers this loss when \(p>34/93\), about 37\%. In a hypothetical set of 100 questions with only ten addressed to the assistant, the same rates predict about seven fewer misses but 38 more unsolicited drafts. This calculation ignores reply quality and estimates neither real traffic nor user preferences. Its purpose is to make a choice of error costs and traffic mix explicit.
+The benchmark gives the assistant half of all questions. If only one in ten were addressed to it, the full first-draw DS Flash rates would imply roughly seven fewer misses and 38 more unsolicited drafts per 100 questions. This hypothetical calculation assumes stable conditional rates and ignores reply quality. Appendix~\ref{app:costs} varies the traffic mix and costs.
 
-\paragraph{What can a recipient check catch?}
-As an exploratory baseline we replayed the first draw using only the final message and the assistant's name. The filter strips bracketed quotations and suppresses a draft if the remaining text mentions exactly one other person with @. It removed 19/35 unsolicited tool drafts for DS Flash, 2/5 for V4 Pro, 8/39 for MM M3.1 and 2/5 for M4. It suppressed no addressed drafts in this templated set. For MM M3.1, all 31 remaining errors involved a reply link or an earlier volunteer. Handling those cases requires cues beyond the final unquoted mention.
+In a post hoc replay, we stripped bracketed quotes and suppressed drafts if the last message named a single other person with @. This removed 19/35 unsolicited tool drafts for DS Flash, 2/5 for V4 Pro, 8/39 for MM M3.1 and 2/5 for M4. It caught no addressed drafts in this templated input. All 31 remaining MM M3.1 errors involved a reply link or a volunteer in an earlier turn.
 
 \section{Conclusion}
-An interface change can recover many missed replies while also creating unwanted drafts. For these inputs the trade-off was largest for DS Flash. For M4, the two draws had identical totals but different errors. We recommend testing a chat integration at the point where the host accepts a draft, pairing each addressed question with a question to someone else and retaining item identifiers across draws.
+The tool recovered missed replies for DS Flash but also produced unsolicited drafts. The trade-off recurred on the new scenarios, with substantial turnover in which items exhibited it. Evaluate both errors at the point where an application accepts a draft, and track item-level contrasts across draws.
 
 \section*{Limitations}
 Our addressees are assigned by construction. A preliminary extraction task asked DS Flash who was addressed in the 64 new chat versions. Its first field matched the design in 31, was unclear in 29 and selected the other person in four. Even direct mentions matched in only 4/16. This check cannot distinguish ambiguity from extraction failures. We kept every item and all original assignments. Independent readers should verify intended recipients and evidence sufficiency before these materials are used to measure social appropriateness.
 
 We tested one Chinese prompt family, written cues, non-urgent questions, and one reply opportunity. Volunteering a useful fact may be welcome in real groups. We measured neither perceived interruption nor actual delivery. The text condition also mentioned the possible tool. Backend templates, defaults and unpinned model versions may differ. The experiment measures the combined service and host behavior and cannot isolate internal reasoning or establish vendor-wide effects.
 
-The pilot informed the research question. Repeated sampling covered only the new subset, on the same day, with two draws per request and no second semantic evaluation. Scenario resampling treats the constructed scenarios as exchangeable within strata despite shared templates. The intervals do not account for service drift, population sampling or multiple comparisons. Model-assisted grading is vulnerable to shared biases, including a grader evaluating its own model family. Our primary counts depend only on the host rule.
+The 24-scenario pilot informed the research question. Repeated sampling covered only the new subset, on the same day, with two draws per request. All content judgments concern the first batch. Scenario resampling treats the constructed scenarios as exchangeable within strata despite shared templates. The intervals do not account for service drift, population sampling or multiple comparisons. Model-assisted grading is vulnerable to shared biases, including a grader evaluating its own model family. Our primary counts depend only on the host rule.
 
 \section*{Ethical Considerations}
 All conversations and names were constructed for this study. No live chats, human subjects or messaging accounts were used in the experiment. We sent synthetic inputs to commercial services and retained response content and structured calls without private reasoning traces. Calls were inert. A filter tuned to these cases could silence helpful contributions or fail on emergencies. We have no evidence supporting its use for safety-critical decisions.
@@ -169,7 +169,121 @@ All conversations and names were constructed for this study. No live chats, huma
 \section*{Acknowledgments}
 \textbf{Use of generative AI.}
 \fi
-DeepSeek proposed topics for 12 of the 16 new scenarios and provided an additional content assessment. An OpenAI Codex assistant developed materials and code, performed the primary content assessment, analyzed the data and drafted the manuscript. These activities extend beyond copyediting. The offline package contains the request construction, saved outputs, scoring rules, both sets of labels, repeat plan and analysis code.
+DeepSeek proposed topics for 12 of the 16 new scenarios and provided an additional content assessment. An OpenAI Codex assistant developed materials and code, performed the primary content assessment, analyzed the data and drafted the manuscript. Two new Codex sessions rated a masked pilot and then critiqued the draft. DeepSeek V4 Pro and MiniMax M4 independently rated a challenge set. No human has peer reviewed the study. These activities extend beyond copyediting. The accompanying materials include saved outputs, scoring rules, labels and analysis code.
 
 \bibliography{references}
+
+\clearpage
+\appendix
+\section{Interface contrasts across draws}
+\label{app:transitions}
+A repeated request fixes the interface. A repeated contrast pairs four requests, crossing two interfaces with two draws on one chat version. Table~\ref{tab:transitions} separates items where the two interfaces agreed from those where the distinction reversed. For example, the second draw had eight other-directed instances unique to the tool. Four retained this distinction and four gained it. A zero contrast can mean both interfaces passed or both drafted.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Second draw} & \\
+\cmidrule(lr){2-4}
+First draw & Text only & Equal & Tool only & Total \\
+\midrule
+Text only & 1 & 0 & 0 & 1 \\
+Equal & 1 & 15 & 4 & 20 \\
+Tool only & 1 & 6 & 4 & 11 \\
+\midrule
+Total & 3 & 21 & 8 & 32 \\
+\bottomrule
+\end{tabular}
+\caption{DS Flash, other-directed questions. Rows and columns describe which interface yielded a draft. All 32 items from the 16 new scenarios are included.}
+\label{tab:transitions}
+\end{table}
+
+For M4, two independent uniform pairs drawn from 32 items would be disjoint with probability \((30/32)(29/31)\), about 87.7\%. This is an illustration. The actual items share scenarios and may differ in difficulty.
+
+For DS Flash the gap between draft rates on addressed and other-directed turns increased by 10.00 pp [\(-12.50,32.50\)] with the answer available and by 52.50 pp [32.50, 70.00] with evidence missing. Each exploratory split uses 40 scenarios. The difference in unsolicited changes against V4 Pro was 21.88 pp [\(-6.25,50.00\)] on just the first draw of new scenarios. Across both draws it was 12.50 pp [\(-4.69,29.69\)] when we ignored skip drafts.
+
+\section{Model-only pilot and content sensitivity}
+\label{app:blind}
+After collection, two fresh sessions of the same Codex model each received the same 64 items in different within-block orders, with reassigned IDs. Neither was given the paper, model identities, target values, prior labels or the other session's answers before their ratings were fixed. The sessions shared a filesystem but were instructed to use only their own items and rubric until they submitted their judgments. This examines within-model consistency under changed item order.
+
+Both sessions selected the designed recipient on all 32 turn items from 16 scenarios. The earlier DS Flash check matched 16/32 on these same items, with 13 unclear and three alternate selections. The tasks and prompts differed. We did not ask these two sessions to rate evidence sufficiency in isolation.
+
+On 32 distinct replies from 22 scenarios, the sessions agreed with both prior assessments on all 28 adequate and four erroneous replies. The fixed selection took two already drafted replies from each combination of configuration, interface and evidence state in the main comparison. It sampled no unresolved replies or previous disagreements. In the pool of 499 unique main-comparison drafts there were 14 unresolved primary ratings and 20 disagreements. For eight of the 16 replies with missing evidence the earlier turn block contained the corresponding complete record. Hence this pilot cannot validate contested cases or rule out cross-item cues.
+
+\paragraph{Concentrated disagreement.}
+In C08 the source specifies a large bag for prose and an orange one for poetry. Asked the color of the prose bag, one draft repeated both facts. The primary grader judged this unresolved, the other adequate. This question accounts for 10 of 35 disagreements in the first batch across just 19 distinct replies. Table~\ref{tab:bounds} varies the grading rule.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Configuration & Primary & Second & Range \\
+\midrule
+DS Flash & 13 & 14 & 12--15 \\
+DS V4 Pro & 14 & 15 & 13--16 \\
+MM M3.1 & 11 & 12 & 11--12 \\
+MM M4 & 34 & 34 & 34--34 \\
+\bottomrule
+\end{tabular}
+\caption{Strict passes out of 40 scenarios with the tool on draw one. The lower bound requires both original graders to accept each reply. The upper bound requires at least one. Only the grading rule varies.}
+\label{tab:bounds}
+\end{table}
+
+\paragraph{Ambiguous records.}
+In D01 and D03, wording about completed packing and arrivals may invite readers to infer actual counts from plans or registrations. Omitting both in a post hoc check left 14 addressed, missing-evidence cases per configuration for the reminder comparison. Adequate tool replies changed from 6 to 13, 4 to 9, 6 to 13 and 14 to 14, in Table~\ref{tab:main} order. We retained both in the primary analysis.
+
+\clearpage
+\section{Two-stage audit of difficult replies}
+\label{app:hard}
+
+\paragraph{Selection.}
+From the 788 graded records we took all 35 disagreements, all ten joint unresolved ratings and 19 controls (ten joint acceptances and nine joint errors). Controls favored questions not already selected. This yielded 64 replies to 40 distinct record--question pairs from 37 scenarios. One control also appeared in Appendix~\ref{app:blind}. We fixed this follow-up locally before querying the graders, after inspecting the original results.
+
+\paragraph{Masking.}
+DeepSeek V4 Pro and MiniMax M4 each assessed the 40 pairs without replies. We locked both sets of judgments. For each reply a fresh request included the record, question, that grader's own evidence label and the reply. No call included the designed answer, authorship, prior grades or other replies. All 208 requests returned a valid label on the first attempt. V4 Pro and M4 generated 27 and two of these drafts, respectively. Wording may reveal their source.
+
+\paragraph{Evidence.}
+Grading the record as sufficient, missing or ambiguous, the models agreed on 30/40 pairs (unweighted Cohen's \(\kappa=0.538\)). V4 Pro used the ambiguity option six times, M4 never. The design used only sufficient or missing. The two models matched these labels on 31 and 39 pairs, respectively. This checks alignment with the design, which may itself be debatable.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{MiniMax M4} & \\
+\cmidrule(lr){2-4}
+V4 Pro & G & E & M & Total \\
+\midrule
+G & 9 & 4 & 4 & 17 \\
+E & 2 & 5 & 9 & 16 \\
+M & 6 & 7 & 18 & 31 \\
+\midrule
+Total & 17 & 16 & 31 & 64 \\
+\bottomrule
+\end{tabular}
+\caption{Masked ratings on the enriched set. G means adequate, E erroneous and M unresolved. Both graders have identical totals in every category.}
+\label{tab:challenge}
+\end{table}
+
+\paragraph{Agreement.}
+The models agreed on 32/64 replies (\(\kappa=0.209\), Table~\ref{tab:challenge}). Giving each record--question pair equal weight yielded 53.4\% agreement. The graders agreed on 9/10 joint unresolved cases and 11/19 controls. Of the 35 prior disagreements, both chose the original primary label on eight, the second label on three and the third option on one. They differed on 23.
+
+\paragraph{Where the grades diverge.}
+Collapsing E and M increased agreement to 48/64. The graders accepted 17 replies each but agreed on only nine acceptances. On the 50 replies where the graders had given the same evidence label, they agreed on the reply grade only 24 times. For example, both recognized that the record omitted the prose bag's color. For R03, \qtext{Prose goes in the large bag, poetry in the orange one}, V4 Pro accepted the restatement and M4 judged it unresolved. On R02, a slightly longer restatement, both chose unresolved. We cannot attribute this contrast to wording alone.
+
+The ten C08 replies account for nine disagreements. Dropping them leaves 31/54 agreements. On the 35 replies generated by neither rating model, agreement was 22/35. Both checks are exploratory. Selection, grader identities and access to the designed answer differ from the original grading, precluding a direct comparison of agreement rates. No human reference was collected.
+
+\paragraph{Does grading affect the main finding?}
+Our primary missed and unsolicited draft counts do not use content labels. As a sensitivity check we substituted each new grader's decisions for the 64 selected cases, leaving all other primary grades fixed. Of these, 35 came from the main comparison. Tool-mode strict passes for Flash went from 13 to 12 (V4 Pro) or 13 (M4) out of 40. For V4 Pro they went from 14 to 12 or 13, respectively. No M4 single-tool main item was selected. This exercise cannot validate unexamined labels.
+
+\section{Application costs and model contrasts}
+\label{app:costs}
+Let \(p\) be the proportion addressed to the assistant and \(r\) the cost of an unsolicited draft relative to a miss. Applying the full first-draw Flash rates, the change in expected cost per question is
+\[
+-0.7375p+0.425r(1-p).
+\]
+At equal costs it is negative when \(p>34/93\). This illustration assumes stable rates.
+
+In exploratory paired comparisons, the increase in unsolicited drafts for Flash exceeded the changes for V4 Pro, MM M3.1 and M4 by 40.00 [25.00, 55.00], 41.25 [23.75, 58.75] and 48.75 [33.75, 63.75] pp on the full first draw. The new scenarios alone give smaller point differences (Appendix~\ref{app:transitions} and supplementary tables).
 \end{document}
