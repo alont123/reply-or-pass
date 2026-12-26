@@ -163,7 +163,12 @@ The pilot informed the research question. Repeated sampling covered only the new
 \section*{Ethical Considerations}
 All conversations and names were constructed for this study. No live chats, human subjects or messaging accounts were used in the experiment. We sent synthetic inputs to commercial services and retained response content and structured calls without private reasoning traces. Calls were inert. A filter tuned to these cases could silence helpful contributions or fail on emergencies. We have no evidence supporting its use for safety-critical decisions.
 
+\ifdefined\ReviewVersion
 \paragraph{Use of generative AI.}
+\else
+\section*{Acknowledgments}
+\textbf{Use of generative AI.}
+\fi
 DeepSeek proposed topics for 12 of the 16 new scenarios and provided an additional content assessment. An OpenAI Codex assistant developed materials and code, performed the primary content assessment, analyzed the data and drafted the manuscript. These activities extend beyond copyediting. The offline package contains the request construction, saved outputs, scoring rules, both sets of labels, repeat plan and analysis code.
 
 \bibliography{references}

@@ -6,7 +6,7 @@ This is a working paper prepared for feedback. It has not been submitted or peer
 
 ## Recompute the evidence
 
-Run `python3 -B src/verify.py` at repository root with Python 3.10 or later. This uses the standard library offline. It verifies archived file hashes, the two plans, the responses, derived tables and summary SVG. Tests compare the manuscript's table values to the data. No model requests are made.
+Run `python3 -B src/verify.py` at repository root with Python 3.10 or later. This uses the standard library offline. It verifies archived file hashes, the two plans, the responses, derived tables and summary SVG. Tests compare the manuscript tables with the data. A [second implementation](../tests/test_intervals.py) recomputes 41 estimates and their interval endpoints directly from the response files. No model requests are made.
 
 | Item | Underlying data |
 |---|---|
@@ -34,7 +34,7 @@ tectonic --untrusted review.tex
 
 The reading copy is `main.pdf`, distributed as `reply-or-pass.pdf`. The line-numbered copy is `review.pdf`. Both builds have four pages of main text and five pages in total. Font versions and PDF metadata may affect file hashes on other machines. Use the [ACL formatting guidance](https://acl-org.github.io/ACLPUB/formatting.html) and the [ARR call](https://aclrollingreview.org/cfp) when considering a submission.
 
-To rebuild only Figure 1 from the root of an analysis copy, run the command below with ReportLab 4.4.10 and Liberation Sans Regular and Bold installed. Substitute the correct font paths. This step reads the paired CSV and rewrites the PDF figure, so run the archive integrity check first.
+To rebuild only Figure 1 from the root of an analysis copy, run the command below with ReportLab 4.4.10 and Liberation Sans Regular and Bold installed. Substitute the correct font paths. This step reads the paired CSV and rewrites the PDF figure, so run the archive integrity check first. The standalone renderer ignores the TeX build timestamp and uses ReportLab’s fixed timestamp for the figure. This keeps the figure digest stable whether the shell exports SOURCE_DATE_EPOCH or not.
 
 ```sh
 python3 -B paper/plot.py /path/to/LiberationSans-Regular.ttf /path/to/LiberationSans-Bold.ttf

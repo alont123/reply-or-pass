@@ -1,5 +1,6 @@
 """Rebuild the vector plot with ReportLab and two local Liberation Sans font files."""
 import csv
+import os
 import sys
 from pathlib import Path
 
@@ -73,4 +74,7 @@ def make(regular, bold):
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit("python plot.py REGULAR.ttf BOLD.ttf")
+    # ReportLab gives SOURCE_DATE_EPOCH precedence over invariant=True.
+    # Only clear it in the standalone chart process, never in the parent's shell.
+    os.environ.pop("SOURCE_DATE_EPOCH", None)
     make(*sys.argv[1:])
