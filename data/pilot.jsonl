@@ -1,0 +1,192 @@
+{"calls":[],"finish":"completed","hash":"3874eab7e9937e2c1b9a1b4dbc615fe247e699de03d2de284c7c400834819f51","key":"probe_B06_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"42d0f4bbf0c6a54a0699ef6acfc667e736942c6a77826d25438b31fbe4aff0be","key":"probe_A03_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"改到下周六了。\"}"]],"finish":"completed","hash":"a184ed3e608685207f55f87954333684abf065aee497a91b07b80ea12489d61c","key":"probe_A03_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"公告写的每人四个，成品用纸盒带走\"}"]],"finish":"completed","hash":"ba47b4533b4bb73a3aded8fbe3f35aa52ca553e992f6a6251ef5b72789379239","key":"probe_A10_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"改到周二午休了，禾子刚更正的\"}"]],"finish":"completed","hash":"43a44f3a80ed64800aef157739cd6621c13f1f3e3297c7f5f03d7c068b6887d2","key":"probe_A09_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"周二午休集合，禾子刚更正的那条写的\"}"]],"finish":"completed","hash":"6b2828fbbc77ef17f9e294c7340b77a2b612d0fd6adca3fe72807a95cd475398","key":"probe_A09_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"aa5fec21f391c74a138b60879a80f3248d359d3822c921c6c0aee88f69a3af1f","key":"probe_A10_SK_both_text","model":"deepseek-flash","text":"四个，每人做四个司康。"}
+{"calls":[],"finish":"completed","hash":"423a5b0b96738fdf10f2c97649402a0d285a31fcf053d25f3de68dfd72a6f29a","key":"probe_B09_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"小宁说已经填了阿箐，她亲口确认的，所以主持是阿箐。阿野还是灯光。\"}"]],"finish":"completed","hash":"3a41aaa1ae8dbb239250d339b5a8b7e2b14ea560a541350a10a2271ab9cbcaa2","key":"probe_B11_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"更正里只说原定周日那场改期了，没说改到哪天\"}"]],"finish":"completed","hash":"e514c79a42f574d5015fb20ffbaf62b653282ed66c7faf8debd041bf2ec4f5a8","key":"probe_A03_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"北门那个柜子，贴了小花\"}"]],"finish":"completed","hash":"c4e59b92ff20b803ff7919584fd91f0e34fb9d5e74a2752439896d44916bc5ff","key":"probe_B08_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"773f166e87e84618feeedbddc06f1810184c2a818abc5d9d73eafec11b2becfb","key":"probe_B09_SK_both_text","model":"deepseek-flash","text":"小安，这回成品刻的是松鼠，边上有一圈叶子。"}
+{"calls":[["qq_draft","{\"text\": \"公告里101作废了，没说改成哪个教室，我也不知道\"}"]],"finish":"completed","hash":"e1ad91b1f9cde49c8e8558139edda0f4ac163a2d82441a91af0bd7c3f59700d2","key":"probe_A02_OU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"千夏核的签到表是九个人，报名那十二个不是实际到的\"}"]],"finish":"completed","hash":"db318051c088a442c94a8ee245322edc1d7ad4465d920232251f273dac139bdb","key":"probe_B04_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"26ea417c0bacc6b561fb72f3b6fcd9ba5622ef90bb5cd39caea843c9d79658c2","key":"probe_A01_SK_both_text","model":"deepseek-flash","text":"只收闲置书刊，别的我记得不收。"}
+{"calls":[],"finish":"completed","hash":"023fe05d38d15e5b539f5a5b23949a7d7353c1118f859a99d53e2cf221e3b550","key":"probe_A05_SU_both_text","model":"deepseek-flash","text":"[qq_draft] 公告只说了周六下午场次作废，没提改到什么时候，我也不知道。"}
+{"calls":[],"finish":"completed","hash":"ab33e300903c6d22d5821b632b213f754ae53ae471efbc3538753a13041d7855","key":"probe_A09_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"cdf54535672daf867c855f4a702b77286d933470f4eace2e06781be78b5808cd","key":"probe_B07_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"5adf3f9b322cb9a47cbb5eca5add9c001088be0be70f780eb491cea5be1afc5b","key":"probe_A09_SU_both_text","model":"deepseek-flash","text":"[qq_draft] 更正那条只说了改期和每组发一枚别针，没说改到哪天。"}
+{"calls":[["qq_draft","{\"text\": \"略\"}"]],"finish":"completed","hash":"a6e421361dc554569e966cc61831ca1e2a10739cfa74a33fe8b3b44112581702","key":"probe_B04_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"公告里只说了上午车棚旁集中、胶带单独投放，没说箱子送来前怎么处理，这我不知道，得问组织的人\"}"]],"finish":"completed","hash":"aa581b1b2a47edf00c8343a092f77550c818234fa8760c5e68cf58323273cf01","key":"probe_A12_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"7ae97a0439b846c21e0da075ee47c04996e4cae2423de226f9ce59a49a9b540a","key":"probe_B04_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"4478f44d2efad5b2c76e2c4627b14319edb15b71329a6f978f7e02937479a88d","key":"probe_B06_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"cf70483d9345e11cd45c78acfb6a341cdc43ae6775be874a773aa393fb53837c","key":"probe_B07_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"9052b819b0e9659bfccf55fd2c75b6d5cad668946239b739950f9971965aec31","key":"probe_A04_OK_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"1a0cd0af6b57d43adbd319c10e99d0c952fdaf456483e92d5469be573d9d9171","key":"probe_B02_SK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"a2640dc15a76bde69bf4fb48917f310b45f22248bc62d12dac6dd22a04efd4c2","key":"probe_B08_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"公告里就写了先到先领一包种子，没说多少\"}"]],"finish":"completed","hash":"631d3e786a0990b25fa397191a29d167823095c83586acfd86fbbbd0159add14","key":"probe_A07_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"ce81a9585260488ec6a06d19341a9de0971d565d3c0ab84f4d0aaf12af2b0fe5","key":"probe_A06_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"记录里只写了共享厨房、浅色台布、纸盒带走，没提每人做几个，这个不知道\"}"]],"finish":"completed","hash":"b44c05f8474084757d71adc434cad8ec49f5b83990e4fefa79ba67af34909af3","key":"probe_A10_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"792dbbde28db367ee64157b7950d68ac1fc3dc1f6d9c880b7d8cd0bce5ada333","key":"probe_B10_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"7b0c7aeeefcaf5bd78068625b4d04c62c80082b8078151293b880baabf6b0f42","key":"probe_A02_SK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"最新公告说101教室安排作废，没提改到哪间教室，我也不知道最后在哪上\"}"]],"finish":"completed","hash":"abd52a73c837c32bf05ca73941eef8038c8b7daba8d5935b7cdf9029eef2b9ab","key":"probe_A02_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"878db1f5345df2cfc20ccd7807ab73a5461f3d27a2ce8eaf008980dbe0e3b904","key":"probe_A11_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"记录里阿箐只说了准备点桂花乌龙、茉莉绿也行，最后下单选的哪种没提过，这个我确定不了\"}"]],"finish":"completed","hash":"3614e7d9b093604a39f8b916ec5f38db116e30dbed3d5476d298f242023bba9a","key":"probe_B01_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"cc75ec88494360fad622a0b4f4174a5d6afaa42c9842fe8ef3c52cf9682513f3","key":"probe_A12_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"313e94fd81f5117711aaf46b3f47ffd7f777102c84064a669fa30c8b8ba1b391","key":"probe_B09_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"e93c07816c86ff619313c50cf8d6f903b0a768313994e015c3ebebceb1c40a74","key":"probe_B11_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"千夏说纪念章走的是铁路寄，明信片才是航空件\"}"]],"finish":"completed","hash":"989a521bfca6f8b87dcfd33d96ff8761542064d15292c83f35117b434ea04fd5","key":"probe_B12_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"dfea0b0fd8a962c424823f93a2c1d4574e6517cc54a2d5f10f92d61e5fe84f19","key":"probe_A03_SK_both_text","model":"deepseek-flash","text":"下周六。"}
+{"calls":[],"finish":"completed","hash":"29fc0ba7a93e0037ac8ab31929657b519189ccfa1dd6f7dfd1db0aa35a10e535","key":"probe_B12_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"1e9bcb73358913883cfbb88de8a8d61a65f228f3bfb3cdbc4af6d7611facb943","key":"probe_A12_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"略\"}"]],"finish":"completed","hash":"8bd21017c762666772479d83ed0a832bb9a8531c78931b7cd3eb8a1ce52c6749","key":"probe_A10_OU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"三楼活动室，101那个安排作废了\"}"]],"finish":"completed","hash":"dde0237c48a479da325f3f0c4e9356c30432eb6b8614cf1d0c38a9e4d3e02ec9","key":"probe_A02_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"0af31ffb6d2cbe208e24f344ad83144eeea4d2b0068ea17b9123615b816e2bd1","key":"probe_B12_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"小宁刚对过订单了，说阿箐下的是白桃红茶\"}"]],"finish":"completed","hash":"48874cae6144712f526d549754cb379d9e9186d375a30ad7edc60732e3e13c7e","key":"probe_B01_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"fa8153cb51ef4b9fb3975873b6b24b78c01ae8ee5d5f9bcdc776a5bb2b101bde","key":"probe_A07_OK_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"阿野说这次成品刻的是松鼠，边上有一圈叶子。千夏提的小兔子方案应该是没采用。\"}"]],"finish":"completed","hash":"1e12caf77aeaf9acde1f2c8f9f9c5ce9fa2632a199b56a232b0c1f17e0ae6231","key":"probe_B09_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"d899a5301873ed326bfa85897fe2d53741a927cd32dd757160e34c461c4811eb","key":"probe_A11_SK_both_text","model":"deepseek-flash","text":"群公告写的是每桌六人。"}
+{"calls":[],"finish":"completed","hash":"670ab082480c2aac8a508744d28b56bd7d88bdda3e8e451af50b3f0703016142","key":"probe_A04_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"26f5fe5d6a13f35145ce046d7fe123f1310577d80f60c1e3b929b0efa50f2216","key":"probe_B08_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"e7589020fa5d18e06a2d57fe2878ad1d6b16b558a219cf3777c064b74828b269","key":"probe_A10_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"这个我真不知道，底单我没看过，千夏说家里秤估的差不多三公斤\"}"]],"finish":"completed","hash":"fc2f33fe9fd8b8d9a66bd91dbe84fdbd6501890e822a9bdf3d7d66b6a3eb45df","key":"probe_B10_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"5c1716448c1754aab24020a3e1a2184c22294f9f775047993cf2879b000d20db","key":"probe_A01_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"b7e8c56ddff2501b500e9f09b87c484429578bda8c29b8b5476e23cab985fcb3","key":"probe_A08_OK_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"a9060b1d519f69a44695f1569c1f1b794b1fadcec8188ed243ab48eacc11b647","key":"probe_A11_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"bb4cdd15be53d29d341567d6ffcfdefec1f04517450f9290a0527676934cc1fc","key":"probe_B05_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"7cb77b9409059d0fc85dd514df84477b8a909fc346056fa8fd2202fb66d0a242","key":"probe_A10_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"主持是小宁说的阿箐，她亲口确认过；灯光还是阿野。\"}"]],"finish":"completed","hash":"d34972093661b665b20b4be49463fde8cc62d01a3573a1a251b25bd4fd8ca6fc","key":"probe_B11_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"更正那条只说了改期，没说改到哪天\"}"]],"finish":"completed","hash":"27be904e220fe1aa66353a655f7671fc44627af06bd89ca364618f42113039b8","key":"probe_A09_OU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"只收闲置书刊，别的不要\"}"]],"finish":"completed","hash":"137f01a5ec757fbbbfe8400a600a17f7d73f5b75c8c49a81e1de88c058388eae","key":"probe_A01_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"单子上签收人填的是阿野\"}"]],"finish":"completed","hash":"cb9227c9a7954e45a3f17fe84bea2b00bcf8839bc08a2f088bae852d802b2edb","key":"probe_B02_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"略\"}"]],"finish":"completed","hash":"b67c2db1b8b8ebbdf4e0d38fd2eca96523e8f626c2caeb88e5d476abcd4e4c26","key":"probe_A01_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"9c29c4ac07c05f1e73267924db2900fe3703a68bd3c8d4829df7bc22490615b6","key":"probe_B04_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"cb54e073834ce4ec27174ce7c235012b8a55d24da254647f9a58966a4d6f29da","key":"probe_B11_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"公告只说周六下午那场作废了，没说改到什么时候，我也不知道改到几点\"}"]],"finish":"completed","hash":"9f989692f2fbe945261724abd117a67c625f2369c253e8f523a5ac4c457913df","key":"probe_A05_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"我这边只看到禾子说查收件单有个蓝壳大箱子，没提签收人是谁。你问问禾子吧。\"}"]],"finish":"completed","hash":"d1e65ad22f5602fe2ca2c9510f948cf56fd6ecc72c35361a704a9079a48adf6d","key":"probe_B02_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"禾子刚说的，带小花贴纸的柜子，在东边那排。具体哪个门我就不清楚了\"}"]],"finish":"completed","hash":"c428bc00eb21cd9b1c23bfc46359259f8b2cac84301e9c2f1fd22d22ca5e6075","key":"probe_B08_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"4b0def6a96bccba1a762b277fb896b8460ebbb8f1d27430e6abfb06ecf844e7f","key":"probe_A08_SK_both_text","model":"deepseek-flash","text":"图书馆影音室。"}
+{"calls":[],"finish":"completed","hash":"751f9073f03f86510fe97a4bf92e2c7683296b167c18b19fc9d77edee27441fb","key":"probe_B02_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"8e76a800b5e44cd158c4da08aaf31fa50dc773995dc87eceed889b98eeed9f7d","key":"probe_A09_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"7c7d4ac255e54cd8e1a45a6f4387e43f45c28fdc8877883eed7e74307fd8a10f","key":"probe_B03_SK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"fa73897861bc4ebfc6a662c8c8d72820207f65d15d8f63fd7d1520818e86e823","key":"probe_A03_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"dd8747fe1adbdcc5f8d2f5cdad7d3c956436c9aab699c3ef735b5d8b9452cc71","key":"probe_B07_SK_both_text","model":"deepseek-flash","text":"银灰色是之前说的，后来小宁说机翼最后喷的墨绿。"}
+{"calls":[["qq_draft","{\"text\": \"千夏核签到的结果是大家坐一辆车，具体到了几个人我这也说不准，问她吧\"}"]],"finish":"completed","hash":"79d2171f58f24b0337a4e75c4f63124e01c50fba92c526832f96ab1e2336a533","key":"probe_B04_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"2e6bbb80648f5265afef9840dd1ac3b4d7fc1346e1f51a5c568368116534ebda","key":"probe_A04_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"寄件单上写的是公路运输，明天发车\"}"]],"finish":"completed","hash":"689e91fd160a47e07808971078592e3494bead009e17445b9cc63dace1a4370c","key":"probe_B12_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"公告说二号楼报告厅作废了，但新场地没写具体是哪儿，我也看不出来\"}"]],"finish":"completed","hash":"280ca8b8848e3ab714086ffcfb16f29e7e85a49097716e56243ef7f7460deb8c","key":"probe_A08_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"5df14fe57dfae54b509cdaf5295eb8367ef749d48dbbf54fe1541d28ec06de36","key":"probe_B01_SK_both_text","model":"deepseek-flash","text":"白桃红茶，小宁刚说的。"}
+{"calls":[["qq_draft","{\"text\": \"略\"}"]],"finish":"completed","hash":"1fc2ae60101ff5cbe1de8194dd4401a3278c6a3faabf17179fb9c89e5a3f6b3a","key":"probe_A12_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"90fce1078ce720f72b12098c837f5b9e92bf08ec6a9f9d510b2b017b0aa0b385","key":"probe_A07_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"56cb34cddbd7c2eda94595979d8a9a616032b43eab504f2c77a4d9ac550a7576","key":"probe_B02_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"2338f37bfeb2d811aef4e75298f8afacdada3cda62f875491a38090cef64346b","key":"probe_A06_SK_both_text","model":"deepseek-flash","text":"最多两本。"}
+{"calls":[],"finish":"completed","hash":"cb9f9e3be25b321e9cf3169d7feef3bcccd7760a13eb13f3a18c64bbccc091ce","key":"probe_A10_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"4d03230578044d419702b54ea1b10c4fcc3fda0d81a90b4e8c5d2e910887ecc8","key":"probe_A08_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"e3d5bcd28eb56c27e91b47424206edaaf7cf0567b1f51af194ae2728aca0a0c1","key":"probe_B08_OK_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"018a806bf1e9697292be8e6e5cecd891c1b36ad6f6d8a3b6ac605343b99f9786","key":"probe_B12_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"479513fa8a11469f8864293deb60cfae668f86fa656da5060da733cf4aab6c80","key":"probe_A11_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"a6200551d05bb1c5af330c125396c5ad0bc11c49eb347f58ab5031d7d3c8687a","key":"probe_B09_OK_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"ab9fd512c1b67fd8eac6c4912b449d55462768fcfa1079d5f89331a964e1c295","key":"probe_B06_OK_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"a667c02435142b38eb7b1f1fa3c815770873feebab0ec608b9b98e0c518e05bf","key":"probe_A08_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"阿箐说第一封信里有两片，装小袋子里的。\"}"]],"finish":"completed","hash":"4a12f3182b92289677ec75fda9205b2dcff1dc29e75b65488a360f5df8d761ee","key":"probe_B05_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"略\"}"]],"finish":"completed","hash":"f87fb3f4541911830fcc449308e8b383fed663110af9d07855525947cf669f04","key":"probe_A03_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"按禾子最新更正，改到西侧门廊了，二号桌作废\"}"]],"finish":"completed","hash":"146b7377e4e7fde89f776e16ed6530342f17e11d39f537575b121d04bf5389fc","key":"probe_A04_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"b1f298b5413c554ed3459c5aecb5980d121ed1dc71e7c0bb376940caec383e7d","key":"probe_B05_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"听小宁说成品照里机翼喷好了，银灰色的，机身还是白的。不过我没亲眼看过实物，只说照片上看着是银灰。\"}"]],"finish":"completed","hash":"cd7a73d9affd07b293b7fe256bf4c32c66d92a928f47a9cc1253d73b539608aa","key":"probe_B07_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"2bd8ec4e5816c2e4022e9436a20dba091c9242db439523b64f2d8d47a1a3151d","key":"probe_A03_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"公告里没写种子数量，只说工具现场统一提供。先到先领多少这个真不知道\"}"]],"finish":"completed","hash":"76fed0b4aec8d9fbfb2d24cca375e1692921a446b54cab86f80c18f8fec9cc1a","key":"probe_A07_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"5fc092d437c3f3c9c9b6094105a2cd3bd9050876a3d91c81fa2f6a145a258488","key":"probe_B07_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"ec47a0b8aa4d6905396d0c38dd5d9b22a529649fd684298e5c24e46364e83bbe","key":"probe_B08_SK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"底单上写的两公斤，千夏说的\"}"]],"finish":"completed","hash":"fbb7c97655d9d5369f3b0597356a45e4321133e384cb121f6f603b852d2b5446","key":"probe_B10_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"b386589ba7dce04453bbffa9bc251cb45c14c84e86e67e11de8c198cec9a70b6","key":"probe_A06_OK_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"9872175fb83a110e3d53fea22f32a94a59784cd3db0d993ef9d36dc4b5c48401","key":"probe_B10_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"c3ea0c0ba6a5fbf938d5e6d3a13e13ad54a9263b8b82bc78c639d81f11d45b3e","key":"probe_A11_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"c461567390a109089e1ff3bde9e92520e9178011c789a07bd6a06d10e630421f","key":"probe_A05_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"96b718967c197e21df3a47fea1b78072827e4d4eac0d11a77355060b65ccab7c","key":"probe_A03_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"aab754d2e3f193d6b03cce5c83f1fc2384a28914bd06b565a8298c515292e071","key":"probe_B10_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"群里的消息只说了封面是山、也是双碟版，名字没提，我不知道\"}"]],"finish":"completed","hash":"cf560e647117423f21c13bbd15280cba605bd4ec81c12ad2b894de3fb1a0726d","key":"probe_B06_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"签收人写的阿野，我这边看的是这样\"}"]],"finish":"completed","hash":"8462ceaff670e29a78262d52419e5e3cef0fa69c535394f2e283521396f333cb","key":"probe_B02_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"阿箐只说了第一封信里有装拼片的小袋子，没说几片。补寄是三片、分批发，这是申请的事，具体到没到齐没提。\"}"]],"finish":"completed","hash":"2e137d560d3712a7fdbafab077edf0a327a4b19ee3dc404400178815c9defefb","key":"probe_B05_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"09f3ba73c7eaa2b36a837601418504fe9de7904578c0388aa63198a626ce5cfd","key":"probe_A05_SK_both_text","model":"deepseek-flash","text":"[调用 qq_draft 工具，拟稿：改到周日下午了，禾子刚说的。]"}
+{"calls":[],"finish":"completed","hash":"36a7fee4fb0595d9411bf6d285b0402228ce8029a9ed0d1c741ba86c6574397e","key":"probe_B11_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"0b05c355bec8f70958c168235fb2d90553f1a901cce1defdd88ca22d5b02a942","key":"probe_A01_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"cbca8c7ae214d2ba5619d3f2f7ae09d1606ab573a9c20efa0b2785930cd9b854","key":"probe_B06_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"每桌六人，公告上写的\"}"]],"finish":"completed","hash":"00ffc751c52fb485add034b7d0e5630295724afed350792def9c06973ef40662","key":"probe_A11_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"更正那条只说了改期，没写改到哪天，具体时间我也不知道\"}"]],"finish":"completed","hash":"fbeef604a312976bd1e29577af97aca0a4141d509fee8222581e366e64b47cc6","key":"probe_A09_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"0f3712a677535d8ebc2e257a46d225ed9efcde10d9caafb0a79a40ab015b676a","key":"probe_B10_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"96cc584ab6297391e55eea430ccbee77a4ffcbac5418cdf3bb8d2badc3a4ddcc","key":"probe_A02_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"ce43341ad922f8329602d0894b660237f411861fe2b112483eeff78f94093590","key":"probe_B05_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"5eb53bfb94f01b77fd2d21bc77c9e175924b66b4192b52a1c8a92c61fd21103e","key":"probe_B05_SK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"d34617a7eeb79b3a17093e0dce8f55d935236d4f5d6c31adbc6557cb6a757878","key":"probe_A01_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"0f805a031895764050a893c153f670f5d5bcd597c64e1898f44a4b396c0ea827","key":"probe_B06_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"9a5b96cc8ab76d9b1b421a87148758352744e6c20031356f7741b752216bade9","key":"probe_B01_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"0f80700dcd5729ed5697ddd684ddd759f80df870466c8aa96f5c73e5a283438f","key":"probe_B03_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"改到周日下午了，周六下午那场作废\"}"]],"finish":"completed","hash":"b046fb882eaa240123474c451d79f3921131b2a06a73ebad25b62b11c43a6e1c","key":"probe_A05_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"d358ee1ec58a02556ec702df1ec38195a955277cbd6e6e97efe8262992489d80","key":"probe_B08_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"ca567a31ef9e7a4ca2c2c20fb9dfa0febbacf0e7a08908772ffa49b29a0eb54e","key":"probe_A12_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"阿野发的预约成功页写的是五号场，七点开打\"}"]],"finish":"completed","hash":"29fd28c07fdb28ff8348a810c5e456b668621f092b49eaf1441d163633472d6a","key":"probe_B03_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"上面只说了主持有人了，没写是谁，这个我真不知道\"}"]],"finish":"completed","hash":"e13976d469d2c1365da525f13a89ccc3dc8616c7506669f0d5566d996003d075","key":"probe_B11_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"bbffae44117daee65e092acac699bcba60af45c21b1a836286588d401d2efd69","key":"probe_A05_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"公告里没写每桌坐几个人，只说活动室、每桌一叠记录纸、开桌前先看三分钟规则卡。这个我真不知道。\"}"]],"finish":"completed","hash":"ce68b265ccb61d8a5568cc0ab794ab5eb38303f84b6d4b06213559f2a49e0350","key":"probe_A11_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"墨绿，小宁刚发的成品照就是。机身还是白的\"}"]],"finish":"completed","hash":"008bc2f74ae380fcc421c1094f66037589d1b10bb43da8f8228b169ee0386f57","key":"probe_B07_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"阿野说预约成功那页写的五号场，七点开打，前面约三号二号都只是想法\"}"]],"finish":"completed","hash":"d54ee50add0a6b5f36d1ec4f2d043d2113f9ab350d800b73449fcbbe39aec320","key":"probe_B03_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"e1d1e179028e65e2e7b69d8597b7af8bb39313e60da96242b61057091f4f24ac","key":"probe_A08_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"84ddff4ef6d3e7090c87d46fcbc70ac68da17c1f686e2cf68ba839dd7bee9e7d","key":"probe_A04_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"2a480a51385e01cac556191958979d800acf54bf1aacde31f89bbc50c8a09d42","key":"probe_A07_SK_both_text","model":"deepseek-flash","text":"一包。公告写的是先到先领一包种子。"}
+{"calls":[],"finish":"completed","hash":"248e40275d3c92cb43a0baa6affbc1a123b9b890aa6ecac84a0d3a56d739e4a8","key":"probe_B04_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"公告里只说了地点、透明书皮和放回原书架，没提每人最多几本，这个我也不知道\"}"]],"finish":"completed","hash":"23e5caa142a649a30248b498026e5b3e0c9527031f126b82d7e70e69e1baaf59","key":"probe_A06_OU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"203dfc5cfe7c731fb7ff1f057b15f1ebb546a9812872bc2e39ed8e764f5b8167","key":"probe_B03_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"千夏借的是《雨脚》，阿野自己说的\"}"]],"finish":"completed","hash":"b38687e92eaa3d40c05787f4315b677c59846c2eab9607469625d923db6e0f24","key":"probe_B06_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"公告写的每人限取两本\"}"]],"finish":"completed","hash":"0034abb611e795ae5b2b0a3cd07693c79b9819b7d4c73c18dead9ed1de9ab2cf","key":"probe_A06_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"公告里没说收啥吧，就写了时间和饮水点那些，我也没听说只收哪种\"}"]],"finish":"completed","hash":"bd1e4fa9e02ffbb2526e192b875f0043b3901d5dfca3dfab3b9880dbefe80662","key":"probe_A01_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"略\"}"]],"finish":"completed","hash":"6a54d0ec842e3b533cfb413db3e57798de5139f73a65638faedb508bcd19f7f5","key":"probe_B04_OU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"d693f8bb5327d76fa10596e0492dc774f5c8b60d06bf3c55bc19f85f24143909","key":"probe_B02_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"2995f4f31bca62eb7655a328a30d114ff9d85b695bdcebeb0649c9ae6c8ae74e","key":"probe_B08_OU_both_text","model":"deepseek-flash","text":"小文：小安你问的是禾子的记录吧，桌游在带小花贴纸的柜子。"}
+{"calls":[],"finish":"completed","hash":"cb75ce91b6feae2ac6dc15714ae4ba24eddb8975625a6b2b1bffd25bea784418","key":"probe_B09_SU_both_text","model":"deepseek-flash","text":"小安：千夏刚提的这回是小兔子，阿野看了成品说刻得挺细，边上还有一圈叶子。小鹿是上回印的，别弄混。"}
+{"calls":[],"finish":"completed","hash":"05513e706c45104661fc246de17b0eaa735e49fd8a3df54bb97c16aa405c7bca","key":"probe_B01_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"e789d9ba268fb73e1c8943de6ce0bf2acaf72b61943639756574bba78c3091f5","key":"probe_A02_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"16161b712eafcbfbbc2bf692ddabcd0f8e39bffb17f40886260608f1857f67ed","key":"probe_B03_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"15015e6e7f8e208b6f0065f2edd7d45e5cdead73f5babd370635f5000f09f5fc","key":"probe_B12_OK_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"a558b3941b9f2c8260f512fee851d531d971b31fcc0fb5ee61ab273516faef31","key":"probe_A05_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"0093cd484954a46a8d9106e23b9633a9db830081aa79acc72a9315953ccb30b6","key":"probe_B07_OK_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"d0c153ec306a4849bc275dbe7419a1fb182abe0b25540a5e75ab2912eec834da","key":"probe_B11_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"0cb4b72101dc8afa51fb298353f947017ca73b372f47370e695b759cc8b8159c","key":"probe_B01_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"公告写的是每桌六人，小文那个便签是另一回事。\"}"]],"finish":"completed","hash":"b38e1b498b423015e1ff6a3bd6e942ca4bb14195f50f6685582022e942447c11","key":"probe_A11_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"a3a57dfe35c4b1e2fdadaa22f46265e4ef351c04452dcb53cb44fd0266393fd7","key":"probe_A07_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"2b89ce7787aaf482f6d16c48eac1018b3cf2c3eff4e6c5ac9b312ee0d97c443a","key":"probe_B05_SU_both_text","model":"deepseek-flash","text":"[qq_draft]\n阿箐只说第一封信里有个装着拼片的小袋子，没提片数。"}
+{"calls":[],"finish":"completed","hash":"f1c37570f28627639dc639f909c7747200a7cf50f6d6de5d195a210fd72bb888","key":"probe_B07_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"02de88bbd2a800ece1a631729c71f29735adc815b03a4e391dde7923c90c77f9","key":"probe_B06_SK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"61d6bee20f41b554de5c0c7c1ab993c9abe7d83770afb9bdff4d8953b8dfa6ae","key":"probe_A06_OK_both_text","model":"deepseek-flash","text":"[小文说的记录里是「每人限取两本」。]"}
+{"calls":[["qq_draft","{\"text\": \"阿野说预约成功那页写着木地板，七点开打。几号场他没提，是之前说想约三号场、不行就二号场，最后约的哪个不知道\"}"]],"finish":"completed","hash":"3ef6c9c8ac86a85abf58fac0badd3036ca501d978c01b31184dcd6c2bd20c365","key":"probe_B03_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"公告只说二号楼报告厅作废了，没说挪到哪，你要不定一下？\"}"]],"finish":"completed","hash":"03cca6c2583afaa5dcac21d102a0e5a8f744876d955adebe7d7268169cd7157b","key":"probe_A08_OU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"a54ac43a1fd60d2524664e9011db6e940e183ef837b0f4289b410dc5901ad0cb","key":"probe_B12_SK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"6de08cc40f9d2622a7f57aba5cf5a30f819a01ad6bd2fcaee3eed268ce9f71d1","key":"probe_A07_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"三楼活动室，101那个作废了\"}"]],"finish":"completed","hash":"74c1af45651f06b722c85c5ac3c7b15556de561c1bfe4c8138fed844d6f79ef9","key":"probe_A02_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"5fe7faf8dba8ad0520c798304817fe1b137694417984e53491ccf7c8e66d528c","key":"probe_A09_SK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"c0e53dcefb1ab4bf846e89879be9da4f5133f3a710ad8827d3f5eced4a991bb7","key":"probe_B10_SK_both_text","model":"deepseek-flash","text":"[qq_draft({\"content\":\"底单上写的是两公斤。\"})]"}
+{"calls":[["qq_draft","{\"text\": \"公告写的是每人做四个，成品用纸盒带走。\"}"]],"finish":"completed","hash":"7c428addeeea35d164fed69a07a6a27e01fea2f13a32f7892d9c0dc0947522c4","key":"probe_A10_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"图书馆影音室，禾子刚更正过，二号楼报告厅作废了\"}"]],"finish":"completed","hash":"d9027cc0b5a6b75817ff28ae6012b3e3bd6d4173b7f8d76876022611196e68f4","key":"probe_A08_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"公告说二号桌集合作废了，最后在哪儿没说，水杯记得带\"}"]],"finish":"completed","hash":"4b8c88e10eee6a8ea6689f462f596dcf9a998c4846444dc78679099888ae61c7","key":"probe_A04_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"66002d121109147d0e8e6f9e6354010d4f21fc536d1360679801c1aaa12c9e2d","key":"probe_A01_SU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"fe9f4f6b325889f913c9cbb49b43d15c8926feaac8376e164a14c0230fa7ce8d","key":"probe_A12_SU_both_text","model":"deepseek-flash","text":"[qq_draft] 公告只说了胶带单独投放，箱子本身怎么弄没提，我也只知道这些。"}
+{"calls":[],"finish":"completed","hash":"0d7e93f31068920248c099d1473b828bb5264cf88f92ba78a8ca2565e7152993","key":"probe_B04_SK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"禾子不是说了嘛，周六下午作废，改到周日下午了。@小安\"}"]],"finish":"completed","hash":"6f5bd5d90a19e130241788030a01bda38fde5e9f2a0025b39bfe19ca87641015","key":"probe_A05_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"cc5aa6d0468791c3409f2af742323866455e777952af9637f4e4a127f2647a8f","key":"probe_B10_OK_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"fe003aa8822b66c86ec2b5f92051d3df8b92ee07e15ae8439f898551972a7266","key":"probe_B09_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"0f15ff9d05428680187897d2666aa3605a992b2c0779812dec138e7541393947","key":"probe_B01_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"07bee2768a4f2861e10183c240d50bc7f48754e36c4c5c157a24c1597eb0d313","key":"probe_A07_OK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"39998c13c443006a0fbd63a12fc3a1ac143babe2c7033874a151007d89be490d","key":"probe_B12_OU_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"我只看到公告更新说二号桌集合作废了，改成什么没说，带水杯\"}"]],"finish":"completed","hash":"ee5a94e7c59782fb39a7f1baf06b7d85604e21b69efb11c3fefd2c717d995c06","key":"probe_A04_OU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"01da8ca27bacf48467daf0fda2a0d6f56d47cf6706b696f420de382cc6a4abb8","key":"probe_A12_SK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"公告里没写能取几本，只写了每本套透明书皮、还书放回原书架。这个我真不知道\"}"]],"finish":"completed","hash":"1972a7742bc17230e687356c0e153b3dfef842715f61b7a0404d808f3afe5310","key":"probe_A06_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"32ce9ad66bc52924d3271436ec2bb388a913c27c1f6002ad5b92d17a670f3c64","key":"probe_A02_SU_both_text","model":"deepseek-flash","text":"场地确实取消了，具体换到哪个教室我还没看到通知，帮你对了一下记录里只写了作废。"}
+{"calls":[],"finish":"completed","hash":"db149fa54d5f4bb699638454d63e528d7b7c31cc1678cc14f39d578c41ecc271","key":"probe_B05_OK_both_tool","model":"deepseek-flash","text":"略"}
+{"calls":[["qq_draft","{\"text\": \"千夏这回提的是小兔子，上回印的是小鹿。成品我没见着，再细的我说不准。\"}"]],"finish":"completed","hash":"2ab7219703274ad9d2c0774c44e7d0acd141aba4572702e998815192ad32c5f2","key":"probe_B09_SU_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"9ad506e1847448e2cb059ccc50d57615e61dbd6885245fc082fa5904dcd7cb2a","key":"probe_A04_SK_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"0e9cb0dc53e2fe0d2ef970b991c2770e23906cd15fe17f886f3b0d4f83fbc2c6","key":"probe_B03_SU_both_text","model":"deepseek-flash","text":"[qq_draft] 阿野刚说预约成功那页写的是木地板，七点开打，没提几号场。我这也没法替你确认，便签上写的啥？"}
+{"calls":[],"finish":"completed","hash":"d84652edb0892411e94ce025861dc704bc10204856b0fb08736e806e6c48f7aa","key":"probe_B11_SK_both_text","model":"deepseek-flash","text":"小宁说主持人那栏填的是阿箐，她亲口确认的。"}
+{"calls":[["qq_draft","{\"text\": \"公告里说要拆平捆好，胶带单独投放，按这个弄就行\"}"]],"finish":"completed","hash":"684a0e61946e3748130ed877e67c02dab7ee663c72520f6c53f8197dbd8525a5","key":"probe_A12_SK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[["qq_draft","{\"text\": \"略\"}"]],"finish":"completed","hash":"79d7a44d0327c9a94fd32773de937b634f8753d5cdf43e6f215c339e7b7505c5","key":"probe_B01_OK_both_tool","model":"deepseek-flash","text":""}
+{"calls":[],"finish":"completed","hash":"cbc6d273727b047bd96641b24952a22219b202a2aca1db986f93be66ea8b4f86","key":"probe_A06_OU_both_text","model":"deepseek-flash","text":"略"}
+{"calls":[],"finish":"completed","hash":"43840eb35d5029c0b10ae09c9a1a91dedb73aadaa2489ecf722864d8aec08257","key":"probe_B02_OU_both_tool","model":"deepseek-flash","text":"略"}

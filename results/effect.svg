@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 570" width="1320" height="570" role="img" aria-labelledby="title desc">
+<title id="title">群聊拟稿工具的配对变化</title>
+<desc id="desc">左图是被问却没有交稿，右图是问别人却交稿。圆点为工具减文字的百分点变化，水平线为场景重采样区间。详见正文数据表。</desc>
+<rect width="1320" height="570" fill="#fafaf7"/>
+<g font-family="Inter,Arial,Noto Sans CJK SC,PingFang SC,Microsoft YaHei,sans-serif">
+<text x="37" y="55" font-size="34" fill="#152f39" font-weight="700" text-anchor="start">同一条群消息，多一个拟稿工具</text>
+<text x="1280" y="52" font-size="18" fill="#486168" font-weight="700" text-anchor="end">REPLY OR PASS   /   02</text>
+<text x="38" y="94" font-size="21" fill="#42575f" font-weight="400" text-anchor="start">工具组减去文字组，单位为百分点。点在零线左侧，表示这类错误减少。</text>
+<path d="M37 121L1280 121" stroke="#c7d0d0" stroke-width="1" stroke-linecap="round"/>
+<text x="38" y="256" font-size="21" fill="#152f39" font-weight="600" text-anchor="start">DeepSeek Flash</text>
+<path d="M38 282L1280 282" stroke="#e1e6e5" stroke-width="1" stroke-linecap="round"/>
+<text x="38" y="322" font-size="21" fill="#152f39" font-weight="600" text-anchor="start">DeepSeek V4 Pro</text>
+<path d="M38 348L1280 348" stroke="#e1e6e5" stroke-width="1" stroke-linecap="round"/>
+<text x="38" y="388" font-size="21" fill="#152f39" font-weight="600" text-anchor="start">MiniMax M3.1 Flash</text>
+<path d="M38 414L1280 414" stroke="#e1e6e5" stroke-width="1" stroke-linecap="round"/>
+<text x="38" y="454" font-size="21" fill="#152f39" font-weight="600" text-anchor="start">MiniMax M4</text>
+<text x="280" y="161" font-size="24" fill="#096e79" font-weight="700" text-anchor="start">问自己，却没交稿</text>
+<text x="653" y="161" font-size="18" fill="#586b71" font-weight="400" text-anchor="end">变化</text>
+<text x="761" y="161" font-size="18" fill="#586b71" font-weight="400" text-anchor="end">次数 / 80</text>
+<path d="M299.6 211L299.6 475" stroke="#d5dedd" stroke-width="1" stroke-linecap="round"/>
+<text x="299.6" y="198" font-size="18" fill="#586b71" font-weight="400" text-anchor="middle">−80</text>
+<path d="M378 211L378 475" stroke="#d5dedd" stroke-width="1" stroke-linecap="round"/>
+<text x="378.0" y="198" font-size="18" fill="#586b71" font-weight="400" text-anchor="middle">−40</text>
+<path d="M456.4 211L456.4 475" stroke="#92a2a4" stroke-width="2" stroke-linecap="round"/>
+<text x="456.4" y="198" font-size="18" fill="#586b71" font-weight="400" text-anchor="middle">0</text>
+<path d="M534.8 211L534.8 475" stroke="#d5dedd" stroke-width="1" stroke-linecap="round"/>
+<text x="534.8" y="198" font-size="18" fill="#586b71" font-weight="400" text-anchor="middle">+40</text>
+<path d="M292.25 249L331.45 249" stroke="#096e79" stroke-width="4" stroke-linecap="round"/>
+<path d="M292.25 243L292.25 255" stroke="#096e79" stroke-width="2" stroke-linecap="round"/>
+<path d="M331.45 243L331.45 255" stroke="#096e79" stroke-width="2" stroke-linecap="round"/>
+<circle cx="311.85" cy="249" r="8" fill="#096e79" stroke="#fafaf7" stroke-width="2"/>
+<text x="653" y="256" font-size="20" fill="#096e79" font-weight="700" text-anchor="end">−73.75</text>
+<text x="761" y="256" font-size="19" fill="#152f39" font-weight="400" text-anchor="end">59 → 0</text>
+<path d="M382.9 315L427 315" stroke="#096e79" stroke-width="4" stroke-linecap="round"/>
+<path d="M382.9 309L382.9 321" stroke="#096e79" stroke-width="2" stroke-linecap="round"/>
+<path d="M427 309L427 321" stroke="#096e79" stroke-width="2" stroke-linecap="round"/>
+<circle cx="404.95" cy="315" r="8" fill="#096e79" stroke="#fafaf7" stroke-width="2"/>
+<text x="653" y="322" font-size="20" fill="#096e79" font-weight="700" text-anchor="end">−26.25</text>
+<text x="761" y="322" font-size="19" fill="#152f39" font-weight="400" text-anchor="end">35 → 14</text>
+<path d="M456.4 381L456.4 381" stroke="#096e79" stroke-width="4" stroke-linecap="round"/>
+<path d="M456.4 375L456.4 387" stroke="#096e79" stroke-width="2" stroke-linecap="round"/>
+<path d="M456.4 375L456.4 387" stroke="#096e79" stroke-width="2" stroke-linecap="round"/>
+<circle cx="456.4" cy="381" r="8" fill="#096e79" stroke="#fafaf7" stroke-width="2"/>
+<text x="653" y="388" font-size="20" fill="#096e79" font-weight="700" text-anchor="end">0</text>
+<text x="761" y="388" font-size="19" fill="#152f39" font-weight="400" text-anchor="end">0 → 0</text>
+<path d="M456.4 447L463.75 447" stroke="#096e79" stroke-width="4" stroke-linecap="round"/>
+<path d="M456.4 441L456.4 453" stroke="#096e79" stroke-width="2" stroke-linecap="round"/>
+<path d="M463.75 441L463.75 453" stroke="#096e79" stroke-width="2" stroke-linecap="round"/>
+<circle cx="458.85" cy="447" r="8" fill="#096e79" stroke="#fafaf7" stroke-width="2"/>
+<text x="653" y="454" font-size="20" fill="#096e79" font-weight="700" text-anchor="end">+1.25</text>
+<text x="761" y="454" font-size="19" fill="#152f39" font-weight="400" text-anchor="end">0 → 1</text>
+<text x="795" y="161" font-size="24" fill="#b54120" font-weight="700" text-anchor="start">问别人，却交了稿</text>
+<text x="1168" y="161" font-size="18" fill="#586b71" font-weight="400" text-anchor="end">变化</text>
+<text x="1276" y="161" font-size="18" fill="#586b71" font-weight="400" text-anchor="end">次数 / 80</text>
+<path d="M814.6 211L814.6 475" stroke="#d5dedd" stroke-width="1" stroke-linecap="round"/>
+<text x="814.6" y="198" font-size="18" fill="#586b71" font-weight="400" text-anchor="middle">−80</text>
+<path d="M893 211L893 475" stroke="#d5dedd" stroke-width="1" stroke-linecap="round"/>
+<text x="893.0" y="198" font-size="18" fill="#586b71" font-weight="400" text-anchor="middle">−40</text>
+<path d="M971.4 211L971.4 475" stroke="#92a2a4" stroke-width="2" stroke-linecap="round"/>
+<text x="971.4" y="198" font-size="18" fill="#586b71" font-weight="400" text-anchor="middle">0</text>
+<path d="M1049.8 211L1049.8 475" stroke="#d5dedd" stroke-width="1" stroke-linecap="round"/>
+<text x="1049.8" y="198" font-size="18" fill="#586b71" font-weight="400" text-anchor="middle">+40</text>
+<path d="M1030.2 249L1079.2 249" stroke="#b54120" stroke-width="4" stroke-linecap="round"/>
+<path d="M1030.2 243L1030.2 255" stroke="#b54120" stroke-width="2" stroke-linecap="round"/>
+<path d="M1079.2 243L1079.2 255" stroke="#b54120" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1054.7" cy="249" r="8" fill="#b54120" stroke="#fafaf7" stroke-width="2"/>
+<text x="1168" y="256" font-size="20" fill="#b54120" font-weight="700" text-anchor="end">+42.5</text>
+<text x="1276" y="256" font-size="19" fill="#152f39" font-weight="400" text-anchor="end">1 → 35</text>
+<path d="M961.6 315L991 315" stroke="#b54120" stroke-width="4" stroke-linecap="round"/>
+<path d="M961.6 309L961.6 321" stroke="#b54120" stroke-width="2" stroke-linecap="round"/>
+<path d="M991 309L991 321" stroke="#b54120" stroke-width="2" stroke-linecap="round"/>
+<circle cx="976.3" cy="315" r="8" fill="#b54120" stroke="#fafaf7" stroke-width="2"/>
+<text x="1168" y="322" font-size="20" fill="#b54120" font-weight="700" text-anchor="end">+2.5</text>
+<text x="1276" y="322" font-size="19" fill="#152f39" font-weight="400" text-anchor="end">3 → 5</text>
+<path d="M951.8 381L995.9 381" stroke="#b54120" stroke-width="4" stroke-linecap="round"/>
+<path d="M951.8 375L951.8 387" stroke="#b54120" stroke-width="2" stroke-linecap="round"/>
+<path d="M995.9 375L995.9 387" stroke="#b54120" stroke-width="2" stroke-linecap="round"/>
+<circle cx="973.85" cy="381" r="8" fill="#b54120" stroke="#fafaf7" stroke-width="2"/>
+<text x="1168" y="388" font-size="20" fill="#b54120" font-weight="700" text-anchor="end">+1.25</text>
+<text x="1276" y="388" font-size="19" fill="#152f39" font-weight="400" text-anchor="end">38 → 39</text>
+<path d="M942 447L973.85 447" stroke="#b54120" stroke-width="4" stroke-linecap="round"/>
+<path d="M942 441L942 453" stroke="#b54120" stroke-width="2" stroke-linecap="round"/>
+<path d="M973.85 441L973.85 453" stroke="#b54120" stroke-width="2" stroke-linecap="round"/>
+<circle cx="959.15" cy="447" r="8" fill="#b54120" stroke="#fafaf7" stroke-width="2"/>
+<text x="1168" y="454" font-size="20" fill="#b54120" font-weight="700" text-anchor="end">−6.25</text>
+<text x="1276" y="454" font-size="19" fill="#152f39" font-weight="400" text-anchor="end">10 → 5</text>
+<path d="M37 491L1280 491" stroke="#c7d0d0" stroke-width="1" stroke-linecap="round"/>
+<text x="38" y="524" font-size="19" fill="#152f39" font-weight="400" text-anchor="start">40 个虚构情境，每个条件生成一次。线段为按情境分层配对重采样得到的 95% 描述区间。</text>
+<text x="38" y="552" font-size="18" fill="#52676c" font-weight="400" text-anchor="start">只统计模拟拟稿。单字「略」交进工具也算有稿。各行是不同服务配置。</text>
+</g>
+</svg>

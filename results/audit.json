@@ -1,0 +1,52 @@
+{
+  "bootstrap_draws": 20000,
+  "distinct_reviews": 788,
+  "finish": {
+    "stop": 1259,
+    "tool_calls": 789
+  },
+  "input_order": "per-route shuffled list in design.jobs_for, no response history",
+  "precheck": {
+    "match": 31,
+    "n": 64,
+    "unclear": 29
+  },
+  "requests": 2048,
+  "review_unique": {
+    "agree": 753,
+    "confusion": {
+      "EE": 58,
+      "EG": 4,
+      "EM": 1,
+      "GE": 3,
+      "GG": 685,
+      "GM": 1,
+      "ME": 7,
+      "MG": 19,
+      "MM": 10
+    },
+    "n": 788
+  },
+  "review_weighted": {
+    "agree": 824,
+    "confusion": {
+      "EE": 59,
+      "EG": 4,
+      "EM": 1,
+      "GE": 3,
+      "GG": 755,
+      "GM": 1,
+      "ME": 7,
+      "MG": 19,
+      "MM": 10
+    },
+    "n": 859
+  },
+  "seed": 20261226,
+  "status": {
+    "draft": 1045,
+    "mixed": 6,
+    "no_call": 8,
+    "pass": 989
+  }
+}

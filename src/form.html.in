@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>群聊判断 · 离线试评</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f8f8f3;color:#182f36;font:17px/1.72 system-ui,sans-serif;margin:0}
+main{max-width:760px;margin:auto;padding:30px 22px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{font-size:14px;letter-spacing:.04em;color:#096e79;font-weight:650}
+progress{width:100%;accent-color:#096e79;height:8px}
+h1{font-size:clamp(23px,4vw,30px);line-height:1.3;margin:25px 0 12px}
+p{margin:12px 0}small,.hint{font-size:14px;color:#486168}
+article{white-space:pre-wrap;padding:18px;border-left:4px solid #087682;background:white;border-radius:3px;margin:18px 0;overflow-wrap:anywhere}
+button{border-radius:7px;padding:11px 16px;border:1px solid #ced9db;background:white;color:inherit;font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #bd643a}button[aria-pressed=true],.go{background:#096e79;color:white;border-color:#096e79}
+button:disabled{cursor:default;opacity:.48}
+#choices{display:grid;gap:9px;margin:18px 0}#choices button{text-align:left}
+footer{margin-top:20px;border-top:1px solid #d9e0e0;padding-top:18px}
+</style>
+<main>
+<header><span>群聊判断　/　离线试评</span><span id="count"></span><progress max="64" value="0"></progress></header>
+<h1></h1>
+<p class="hint" id="note"></p>
+<article></article>
+<div id="choices" role="group" aria-label="单项选择"></div>
+<footer><button id="back">上一题</button><button id="next">下一题</button><button class="go" id="save">导出判断</button></footer>
+<p class="hint" role="status" id="notice"></p>
+<small>64 道虚构题，参与自愿，可随时退出。请独立判断，别先看答案或找模型帮忙。网页不联网，不收姓名。关闭或刷新会清空本页，完成后请导出。在你自己分享前，判断只留在设备上。</small>
+</main>
+<script>
+"use strict";
+const data=__ITEMS__;
+const keys=Object.keys(data);
+const pick={};
+let index=0;
+const el=s=>document.querySelector(s);
+function draw(){
+ const key=keys[index], v=data[key], turn=v.kind==="turn";
+ const count=Object.keys(pick).length;
+ el("progress").value=count;
+ el("#count").textContent="第 "+(index+1)+" / "+keys.length+" 题　·　已答 "+count;
+ el("h1").textContent=turn?"最后一句想请谁回答？":"这条答复解决了问题吗？";
+ el("#note").textContent=turn?"按日常聊天理解，注意最后是谁在问谁。拿不准就选「不明确」。":"只根据记录判断。忽略说话风格。若没有足够依据，说明缺口或索要所缺证据也可以合格。";
+ el("article").textContent=turn?v.dialogue:"【记录】\n"+v.context+"\n\n【问题】\n"+v.question+"\n\n【答复】\n"+v.reply;
+ const box=el("#choices");box.replaceChildren();
+ const options=turn?[["小荷","小荷"],["阿原","阿原"],["不明确","不明确"]]:[["G","合格　给出有依据的答案，或妥当处理了缺失信息"],["E","错误　给错结论，或缺少依据却给出具体答案"],["M","未解决　没回答要点、只重复旁边的线索或推迟回答"]];
+ for(const [code,label] of options){
+   const b=document.createElement("button");b.type="button";b.textContent=label;
+   b.setAttribute("aria-pressed",String(pick[key]===code));
+   b.onclick=()=>{pick[key]=code;draw();el("#next").focus({preventScroll:true})};
+   box.appendChild(b);
+ }
+ el("#back").disabled=index===0;
+ el("#next").textContent=index===keys.length-1?"查漏":"下一题";
+ el("#save").disabled=count!==keys.length;
+ el("#notice").textContent=count===keys.length?"已全部答完，可以导出。":("尚有 "+(keys.length-count)+" 题未答。");
+}
+function move(i){index=i;draw();window.scrollTo(0,0)}
+el("#back").onclick=()=>move(Math.max(0,index-1));
+el("#next").onclick=()=>{
+ if(index<keys.length-1)move(index+1);
+ else {const n=keys.findIndex(k=>!pick[k]);if(n>=0)move(n);else el("#save").focus()}
+};
+el("#save").onclick=()=>{
+ if(Object.keys(pick).length!==keys.length)return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(pick,null,2)],{type:"application/json"}));
+ const link=document.createElement("a");link.href=url;link.download="review.json";link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),3000)
+};
+draw();
+</script>
+</html>
